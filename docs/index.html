@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analizador de CV — Coming Soon</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #6366f1;
+      --primary-light: #818cf8;
+      --primary-50: #eef2ff;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-500: #6b7280;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4rem 2rem 5rem;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.35rem 0.875rem;
+      border-radius: 100px;
+      background: var(--primary-50);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid #c7d2fe;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--gray-900);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray-500);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Status pill */
+    .status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 2rem auto;
+      padding: 0.75rem 1.5rem;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 100px;
+      width: fit-content;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f59e0b;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* Features */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gray-900);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 1.25rem;
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 600px) {
+      .features { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.75rem; }
+    }
+
+    .feature {
+      padding: 1.25rem;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--gray-800);
+      margin-bottom: 0.25rem;
+    }
+
+    .feature p {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      line-height: 1.5;
+    }
+
+    /* Sources */
+    .sources {
+      margin-bottom: 3rem;
+    }
+
+    .sources p.intro {
+      font-size: 0.95rem;
+      color: var(--gray-500);
+      margin-bottom: 1rem;
+    }
+
+    .source-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.625rem;
+    }
+
+    .source-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      padding: 0.875rem 1rem;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .source-list li .icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--primary);
+    }
+
+    .source-list li strong {
+      color: var(--gray-800);
+    }
+
+    .source-list li span {
+      color: var(--gray-500);
+    }
+
+    /* Tech */
+    .tech {
+      margin-bottom: 3rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-tag {
+      padding: 0.375rem 0.875rem;
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gray-700);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid var(--gray-200);
+      font-size: 0.82rem;
+      color: var(--gray-500);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="hero">
+      <div class="badge">🚀 Coming Soon</div>
+      <h1>Analiza y mejora tu CV<br /><span>con inteligencia artificial</span></h1>
+      <p>
+        Sube tu CV y obtén un análisis detallado con fortalezas, áreas de mejora, bullets reescritos con más impacto, checklist ATS y puntuación por secciones. Si añades una oferta de empleo, recibirás también una comparación de compatibilidad.
+      </p>
+      <div class="status">
+        <div class="status-dot"></div>
+        En desarrollo
+      </div>
+    </div>
+
+    <h2 class="section-title">Qué incluye el análisis</h2>
+    <div class="features">
+      <div class="feature">
+        <strong>📊 Puntuación por secciones</strong>
+        <p>Cada sección del CV evaluada de 0 a 10 con comentario justificativo.</p>
+      </div>
+      <div class="feature">
+        <strong>✍️ Bullets reescritos</strong>
+        <p>Viñetas vagas reescritas con verbos de acción y, cuando existen, logros cuantificados.</p>
+      </div>
+      <div class="feature">
+        <strong>🔍 Análisis de tono</strong>
+        <p>Detecta verbos débiles, voz pasiva y frases genéricas con sugerencia de corrección.</p>
+      </div>
+      <div class="feature">
+        <strong>🤖 Checklist ATS</strong>
+        <p>Verifica si tu CV es compatible con los sistemas de filtrado automático de empresas.</p>
+      </div>
+      <div class="feature">
+        <strong>💬 Chat con tu CV</strong>
+        <p>Haz preguntas sobre tu análisis y recibe consejos personalizados en tiempo real.</p>
+      </div>
+      <div class="feature">
+        <strong>🎯 Comparación con oferta</strong>
+        <p>Match score, keywords encontradas/ausentes y sugerencias de adaptación a la vacante.</p>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h2 class="section-title">Fuentes de la base de conocimiento</h2>
+      <p class="intro">
+        El análisis se apoya en una base de conocimiento RAG construida a partir de guías de instituciones públicas y centros educativos de referencia en orientación laboral:
+      </p>
+      <ul class="source-list">
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <div><strong>Barcelona Activa</strong> — <span>Servicio de empleo del Ayuntamiento de Barcelona. Guías de tipos de CV, secciones obligatorias, errores comunes y buenas prácticas.</span></div>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <div><strong>Gencat (Generalitat de Catalunya)</strong> — <span>Portal de orientación profesional. Estructura del CV, orden de secciones y adaptación al mercado laboral catalán y español.</span></div>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <div><strong>Jovecat</strong> — <span>Portal joven de la Generalitat. Guías específicas para perfiles junior, CV funcional y temático.</span></div>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <div><strong>Educaweb</strong> — <span>Portal educativo. Consejos de redacción, habilidades más valoradas, diseño y formato del CV.</span></div>
+        </li>
+        <li>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          <div><strong>Euncet Business School</strong> — <span>Centro adscrito a la UPC. Guías de tipos de CV, errores frecuentes y competencias profesionales.</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

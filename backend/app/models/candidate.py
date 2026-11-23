@@ -100,6 +100,7 @@ class AnalyzeResponse(BaseModel):
 
     cv_text: str
     result: AnalysisResult
+    warnings: list[str] = []
 
 
 class ChatMessage(BaseModel):

@@ -1,0 +1,24 @@
+[project]
+name = "cv-analyzer-backend"
+version = "0.1.0"
+description = "FastAPI backend for the candidate and company CV analyzers"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]",
+    "langchain-anthropic",
+    "langchain-core",
+    "langchain-chroma",
+    "langchain-openai",
+    "langchain-text-splitters",
+    "chromadb",
+    "pdfplumber",
+    "python-docx",
+    "pydantic",
+    "pydantic-settings",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
