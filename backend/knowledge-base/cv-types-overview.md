@@ -4,6 +4,7 @@ subtopic: resumen
 fuentes: [barcelona-activa, gencat, jovecat, euncet]
 actualizado: 2026-11-23
 fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/es/RF01_CAST(0).pdf ; https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/cat/RF136_CAT.pdf
+verificacion: parcial
 ---
 
 # Tipos de CV: cuándo usar cada modelo

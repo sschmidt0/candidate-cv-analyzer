@@ -4,6 +4,7 @@ subtopic: secciones-opcionales
 fuentes: [barcelona-activa, gencat, jovecat, educaweb]
 actualizado: 2026-11-23
 fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/es/RF01_CAST(0).pdf ; https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/cat/RF136_CAT.pdf
+verificacion: parcial
 ---
 
 # Secciones opcionales del CV

@@ -4,6 +4,7 @@ subtopic: competencial
 fuentes: [barcelona-activa]
 actualizado: 2026-11-23
 fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/es/RF01_CAST(0).pdf
+verificacion: parcial
 ---
 
 # CV Competencial

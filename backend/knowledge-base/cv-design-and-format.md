@@ -3,6 +3,7 @@ topic: diseno-cv
 subtopic: formato-tipografia-herramientas
 fuentes: [euncet, educaweb, barcelona-activa]
 actualizado: 2026-11-23
+verificacion: pendiente
 ---
 
 # Diseño y formato del CV

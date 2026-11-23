@@ -3,6 +3,7 @@ topic: tipos-de-cv
 subtopic: infografico-creativo
 fuentes: [barcelona-activa, euncet]
 actualizado: 2026-11-23
+verificacion: pendiente
 ---
 
 # CV Infográfico y CV Creativo

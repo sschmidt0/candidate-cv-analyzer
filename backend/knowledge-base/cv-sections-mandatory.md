@@ -4,6 +4,7 @@ subtopic: secciones-obligatorias
 fuentes: [barcelona-activa, gencat, jovecat, educaweb]
 actualizado: 2026-11-23
 fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/es/RF01_CAST(0).pdf ; https://tramits.gencat.cat/es/tramits/tramits-temes/Proves-dacreditacio-de-competencies-en-tecnologies-de-la-informacio-i-la-comunicacio-ACTIC
+verificacion: parcial
 ---
 
 # Secciones obligatorias del CV
@@ -93,7 +94,7 @@ Estuve clasificando y ordenando los expedientes y documentos de la oficina.
 - Idioma y nivel: nativo/a, avanzado, intermedio, básico (o niveles MCER: A1, A2, B1, B2, C1, C2)
 - Titulaciones oficiales y año de obtención (First Certificate, DELF, C1 Cambridge, etc.)
 - Estancias en el extranjero o uso profesional del idioma
-- **Catalán y castellano:** en Cataluña el catalán es un requisito habitual. Si no es lengua materna, indicar el nivel y el certificado oficial de la Generalitat (A2, B1, B2, C1, C2 según el MCER)
+- **Catalán y castellano:** en Cataluña el catalán es un requisito habitual. Si no es lengua materna, indicar el nivel MCER (A2, B1, B2, C1, C2) y el certificado oficial. Son válidos los de la Direcció General de Política Lingüística de la Generalitat y los del Consorci per a la Normalització Lingüística (CPNL), acreditados por la Generalitat y equivalentes
 
 **Importante:** Ser honesto, pueden hacerse pruebas en la entrevista.
 
@@ -102,7 +103,7 @@ Estuve clasificando y ordenando los expedientes y documentos de la oficina.
 **Ejemplo:**
 ```
 Castellano: Bilingüe nativo
-Catalán: Nivel C1 – certificado de la Generalitat de Catalunya (2020)
+Catalán: C1 – certificado de la Generalitat de Catalunya (2020)
 Inglés: B2 – First Certificate Cambridge (2019)
 Francés: Nivel intermedio (B1)
 ```

@@ -4,6 +4,7 @@ subtopic: buenas-practicas
 fuentes: [barcelona-activa, gencat, jovecat, educaweb, euncet]
 actualizado: 2026-11-23
 fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/cat/RF136_CAT.pdf
+verificacion: parcial
 ---
 
 # Buenas prácticas al redactar un CV

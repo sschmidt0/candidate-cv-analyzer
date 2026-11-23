@@ -3,6 +3,7 @@ topic: tipos-de-cv
 subtopic: funcional
 fuentes: [barcelona-activa, jovecat, euncet]
 actualizado: 2026-11-23
+verificacion: pendiente
 ---
 
 # CV Funcional

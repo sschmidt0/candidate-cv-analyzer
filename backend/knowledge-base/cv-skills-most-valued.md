@@ -3,6 +3,8 @@ topic: competencias
 subtopic: habilidades-mas-valoradas
 fuentes: [euncet, educaweb]
 actualizado: 2026-11-23
+fuentes_url: https://www.educaweb.com/noticia/2024/04/02/buscas-trabajo-estas-son-10-competencias-mas-valoradas-empresas-21541/ ; https://www.educaweb.com/contenidos/laborales/competencias-profesionales/competencias-profesionales-mas-demandadas-empleadores/
+verificacion: parcial
 ---
 
 # Habilidades y competencias más valoradas por las empresas
@@ -39,15 +41,17 @@ Listado de competencias técnicas, digitales y transversales con mayor demanda e
 
 ---
 
-## Idiomas (los más demandados)
+## Idiomas
 
 **Catalán y castellano:** en Cataluña, el catalán se pide con frecuencia en ofertas, sobre todo en administración pública, atención al público, educación y sanidad. Conviene acreditar el nivel con el certificado oficial de la Generalitat.
 
-Otros idiomas, en orden orientativo de mayor a menor demanda:
-1. **Inglés** — prácticamente obligatorio en muchos sectores; nivel mínimo B2
-2. **Alemán** — muy valorado en industria, ingeniería y tecnología
-3. **Francés** — demandado en sectores de lujo, diplomacia y turismo
-4. **Chino (mandarín)** — valorado en comercio internacional y logística
+Otros idiomas valorados (sin un orden de demanda establecido; depende del sector y del puesto):
+- **Inglés** — prácticamente obligatorio en muchos sectores; nivel mínimo B2
+- **Alemán** — muy valorado en industria, ingeniería y tecnología
+- **Francés** — demandado en sectores de lujo, diplomacia y turismo
+- **Chino (mandarín)** — valorado en comercio internacional y logística
+
+Qué idioma conviene destacar depende de la oferta: priorizar los que pide el puesto.
 
 ---
 
