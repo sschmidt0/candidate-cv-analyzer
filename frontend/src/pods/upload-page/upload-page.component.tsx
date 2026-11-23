@@ -2,6 +2,7 @@ import {
   ArrowRight,
   BookOpen,
   Briefcase,
+  ChevronDown,
   FileText,
   Loader2,
   Shield,
@@ -9,7 +10,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import { ErrorBanner, FileUpload } from '../../components';
 import type { UploadedFile } from '../../types';
@@ -83,8 +84,8 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
         <div className="upload-page__feature">
           <Shield size={20} />
           <div>
-            <strong>100% privado</strong>
-            <p>Tus documentos no se almacenan ni comparten</p>
+            <strong>Sin almacenamiento</strong>
+            <p>No guardamos tu CV. Se procesa con proveedores de IA para el análisis</p>
           </div>
         </div>
         <div className="upload-page__feature">
@@ -137,12 +138,18 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
         <button
           className="upload-page__submit"
           disabled={!canSubmit || isLoading}
+          aria-describedby="submit-hint"
           onClick={handleSubmit}
         >
           <Sparkles size={18} />
           {isLoading ? 'Analizando...' : 'Analizar CV'}
           {!isLoading && <ArrowRight size={18} />}
         </button>
+        <p className="upload-page__submit-hint" id="submit-hint">
+          {canSubmit
+            ? 'El análisis tarda unos segundos. Admite CV en español, catalán o inglés.'
+            : 'Sube tu CV para continuar.'}
+        </p>
         {error && (
           <ErrorBanner
             message={error}
@@ -151,14 +158,15 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
         )}
       </div>
 
-      <div className="upload-page__trust">
-        <div className="upload-page__trust-header">
-          <BookOpen size={20} />
-          <h2>Basado en fuentes institucionales</h2>
-        </div>
+      <details className="upload-page__trust">
+        <summary className="upload-page__trust-header">
+          <BookOpen size={18} />
+          <span>Inspirado en guías públicas de orientación profesional</span>
+          <ChevronDown size={16} className="upload-page__trust-chevron" />
+        </summary>
         <p className="upload-page__trust-description">
-          Nuestro análisis se apoya en una base de conocimiento construida a partir de guías oficiales
-          de orientación profesional. Estas son las fuentes que respaldan cada evaluación:
+          La base de conocimiento del análisis se ha construido a partir de guías públicas de estas entidades.
+          No implica que ninguna de ellas avale esta herramienta.
         </p>
         <div className="upload-page__trust-sources">
           <a className="upload-page__trust-source" href="https://www.barcelonactiva.cat" target="_blank" rel="noopener noreferrer">
@@ -171,7 +179,7 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
           </a>
           <a className="upload-page__trust-source" href="https://www.educaweb.com" target="_blank" rel="noopener noreferrer">
             <strong>Educaweb</strong>
-            <span>Portal líder en orientación académica y profesional</span>
+            <span>Portal de orientación académica y profesional</span>
           </a>
           <a className="upload-page__trust-source" href="https://www.euncet.com" target="_blank" rel="noopener noreferrer">
             <strong>Euncet Business School</strong>
@@ -182,7 +190,11 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
             <span>Guía de ocupabilidad juvenil de Catalunya</span>
           </a>
         </div>
-      </div>
+      </details>
+
+      <p className="upload-page__privacy-link">
+        <Link to="/privacidad">Política de privacidad</Link>
+      </p>
     </div>
   );
 }

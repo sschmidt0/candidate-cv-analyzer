@@ -168,7 +168,7 @@
 }
 
 .upload-page__textarea::placeholder {
-  color: var(--color-gray-400);
+  color: var(--color-gray-500);
 }
 
 .upload-page__textarea:focus {
@@ -200,11 +200,25 @@
 }
 
 .upload-page__submit:disabled {
-  opacity: 0.5;
-  cursor: default;
+  background: var(--color-gray-300);
+  color: var(--color-gray-700);
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 
+
+.upload-page__submit-hint {
+  margin-top: -0.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-gray-600);
+}
+
+.upload-page__privacy-link {
+  text-align: center;
+  font-size: 0.85rem;
+}
 
 /* Loading overlay */
 .upload-page__loading-overlay {
@@ -259,7 +273,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
-  padding: 1.5rem;
+  padding: 1rem 1.25rem;
   border-radius: var(--radius-2xl);
   background: white;
   border: 1px solid var(--color-gray-200);
@@ -272,10 +286,25 @@
   color: var(--color-primary);
 }
 
-.upload-page__trust-header h2 {
-  font-size: 1.05rem;
+.upload-page__trust-header {
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--color-gray-800);
+}
+
+.upload-page__trust-header::-webkit-details-marker {
+  display: none;
+}
+
+.upload-page__trust-chevron {
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+
+.upload-page__trust[open] .upload-page__trust-chevron {
+  transform: rotate(180deg);
 }
 
 .upload-page__trust-description {
