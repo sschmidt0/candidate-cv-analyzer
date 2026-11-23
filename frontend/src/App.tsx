@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { analyzeCV } from './api';
 import { Navbar } from './components';
 import AnalysisPage from './pages/analysis-page';
+import SamplePage from './pages/sample-page';
 import PrivacyPage from './pages/privacy-page';
 import ChatPage from './pages/chat-page';
 import UploadPage from './pages/upload-page';
@@ -41,6 +42,7 @@ export const App: React.FC = () => {
           <Route path="/busco-trabajo" element={<UploadPage onAnalyze={handleAnalyze} cvFiles={cvFiles} onCvFilesChange={setCvFiles} jobText={jobText} onJobTextChange={setJobText} />} />
           <Route path="/analysis" element={<AnalysisPage result={analysisResult} jobText={jobText} warnings={cvWarnings} />} />
           <Route path="/chat" element={<ChatPage result={analysisResult} cvText={cvText} jobText={jobText} chatMessages={chatMessages} onChatMessagesChange={setChatMessages} />} />
+          <Route path="/ejemplo" element={<SamplePage />} />
           <Route path="/privacidad" element={<PrivacyPage />} />
         </Routes>
       </main>

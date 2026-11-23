@@ -194,6 +194,7 @@
   color: var(--color-gray-600);
 }
 
+.upload-page__sample-link,
 .upload-page__privacy-link {
   text-align: center;
   font-size: 0.85rem;

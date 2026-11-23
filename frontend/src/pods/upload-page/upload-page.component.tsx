@@ -78,6 +78,9 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
         <li><FileText size={16} aria-hidden="true" /> Compatibilidad con la oferta</li>
         <li><Shield size={16} aria-hidden="true" /> No guardamos tu CV</li>
       </ul>
+      <p className="upload-page__sample-link">
+        <Link to="/ejemplo">Ver un ejemplo de análisis</Link>
+      </p>
 
       <div className="upload-page__form">
         <div className="upload-page__section">
