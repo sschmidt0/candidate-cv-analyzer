@@ -3,10 +3,10 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Navbar } from './navbar';
 
-const renderNavbar = (initialPath = '/busco-trabajo') =>
+const renderNavbar = (initialPath = '/busco-trabajo', hasAnalysis = true) =>
   render(
     <MemoryRouter initialEntries={[initialPath]}>
-      <Navbar />
+      <Navbar hasAnalysis={hasAnalysis} />
     </MemoryRouter>,
   );
 
@@ -30,6 +30,14 @@ describe('Navbar', () => {
   ])('marks the active link when on "%s"', (path, label) => {
     renderNavbar(path);
     expect(screen.getByText(label).closest('a')).toHaveClass('navbar__link--active');
+  });
+
+  it('locks Análisis and Chat until a CV has been analyzed', () => {
+    renderNavbar('/busco-trabajo', false);
+    expect(screen.getByText('Análisis').closest('a')).toBeNull();
+    expect(screen.getByText('Chat').closest('a')).toBeNull();
+    expect(screen.getByText('Análisis').closest('[aria-disabled="true"]')).not.toBeNull();
+    expect(screen.getByText('Subir CV').closest('a')).not.toBeNull();
   });
 
   it('does not mark inactive links as active', () => {

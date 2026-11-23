@@ -68,6 +68,13 @@
   background: var(--color-gray-50);
 }
 
+.navbar__link--locked,
+.navbar__link--locked:hover {
+  color: var(--color-gray-500);
+  background: none;
+  cursor: not-allowed;
+}
+
 .navbar__link--active {
   color: var(--color-primary);
   background: var(--color-primary-50);

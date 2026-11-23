@@ -1,14 +1,19 @@
 import { Link, useLocation } from 'react-router-dom';
-import { FileText, BarChart3, MessageCircle } from 'lucide-react';
+import { FileText, BarChart3, MessageCircle, Lock } from 'lucide-react';
 import './navbar.css';
 
 const NAV_ITEMS = [
-  { path: '/busco-trabajo', label: 'Subir CV', icon: FileText },
-  { path: '/analysis', label: 'Análisis', icon: BarChart3 },
-  { path: '/chat', label: 'Chat', icon: MessageCircle },
+  { path: '/busco-trabajo', label: 'Subir CV', icon: FileText, needsAnalysis: false },
+  { path: '/analysis', label: 'Análisis', icon: BarChart3, needsAnalysis: true },
+  { path: '/chat', label: 'Chat', icon: MessageCircle, needsAnalysis: true },
 ];
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  /** Análisis and Chat are locked until a CV has been analyzed. */
+  hasAnalysis?: boolean;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ hasAnalysis = true }) => {
   const location = useLocation();
 
   return (
@@ -22,15 +27,27 @@ export const Navbar: React.FC = () => {
         </Link>
 
         <ul className="navbar__links">
-            {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
+            {NAV_ITEMS.map(({ path, label, icon: Icon, needsAnalysis }) => (
               <li key={path}>
-                <Link
-                  to={path}
-                  className={`navbar__link ${location.pathname === path ? 'navbar__link--active' : ''}`}
-                >
-                  <Icon size={18} />
-                  <span>{label}</span>
-                </Link>
+                {needsAnalysis && !hasAnalysis ? (
+                  <span
+                    className="navbar__link navbar__link--locked"
+                    aria-disabled="true"
+                    title="Sube y analiza tu CV para desbloquear"
+                  >
+                    <Icon size={18} />
+                    <span>{label}</span>
+                    <Lock size={12} aria-hidden="true" />
+                  </span>
+                ) : (
+                  <Link
+                    to={path}
+                    className={`navbar__link ${location.pathname === path ? 'navbar__link--active' : ''}`}
+                  >
+                    <Icon size={18} />
+                    <span>{label}</span>
+                  </Link>
+                )}
               </li>
             ))}
         </ul>

@@ -69,33 +69,15 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
           <span>con inteligencia artificial</span>
         </h1>
         <p className="upload-page__subtitle">
-          Sube tu CV para obtener un <strong>análisis detallado</strong> de tu perfil: fortalezas, áreas de mejora, sugerencias y reescritura de bullets. Si además pegas una oferta de empleo, obtendrás también una <strong>comparación de compatibilidad</strong> con la vacante.
+          Sube tu CV y recibe un <strong>análisis detallado</strong> con sugerencias y bullets reescritos. Si añades una oferta, calcularemos tu <strong>compatibilidad</strong> con la vacante.
         </p>
       </div>
 
-      <div className="upload-page__features">
-        <div className="upload-page__feature">
-          <Zap size={20} />
-          <div>
-            <strong>Análisis del CV</strong>
-            <p>Fortalezas, mejoras y bullets reescritos con impacto</p>
-          </div>
-        </div>
-        <div className="upload-page__feature">
-          <Shield size={20} />
-          <div>
-            <strong>Sin almacenamiento</strong>
-            <p>No guardamos tu CV. Se procesa con proveedores de IA para el análisis</p>
-          </div>
-        </div>
-        <div className="upload-page__feature">
-          <FileText size={20} />
-          <div>
-            <strong>Comparación con oferta</strong>
-            <p>Pega la vacante para ver tu % de compatibilidad</p>
-          </div>
-        </div>
-      </div>
+      <ul className="upload-page__features">
+        <li><Zap size={16} aria-hidden="true" /> Fortalezas y mejoras</li>
+        <li><FileText size={16} aria-hidden="true" /> Compatibilidad con la oferta</li>
+        <li><Shield size={16} aria-hidden="true" /> No guardamos tu CV</li>
+      </ul>
 
       <div className="upload-page__form">
         <div className="upload-page__section">

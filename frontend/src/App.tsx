@@ -34,7 +34,7 @@ export const App: React.FC = () => {
 
   return (
     <>
-      <Navbar />
+      <Navbar hasAnalysis={analysisResult !== null} />
       <main style={{ flex: 1 }}>
         <Routes>
           <Route path="/" element={<Navigate to="/busco-trabajo" replace />} />
