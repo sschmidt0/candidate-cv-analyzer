@@ -2,9 +2,13 @@
 topic: tipos-de-cv
 subtopic: competencial
 fuentes: [barcelona-activa]
+actualizado: 2026-11-23
+fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/es/RF01_CAST(0).pdf
 ---
 
 # CV Competencial
+
+> **Variante, no tipo oficial principal.** Barcelona Activa sitúa el CV por competencias como posibilidad (en RF01 aparece con interrogante), junto a los tipos cronológico, funcional o temático, combinado y europeo. Conviene tratarlo como una variante del funcional o del mixto.
 
 ## Para quién es ideal
 

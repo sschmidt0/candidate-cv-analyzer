@@ -2,6 +2,7 @@
 topic: tipos-de-cv
 subtopic: tematico
 fuentes: [barcelona-activa, jovecat]
+actualizado: 2026-11-23
 ---
 
 # CV Temático

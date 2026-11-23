@@ -2,6 +2,8 @@
 topic: redaccion-cv
 subtopic: buenas-practicas
 fuentes: [barcelona-activa, gencat, jovecat, educaweb, euncet]
+actualizado: 2026-11-23
+fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/cat/RF136_CAT.pdf
 ---
 
 # Buenas prácticas al redactar un CV
@@ -30,6 +32,7 @@ Consejos concretos para escribir un CV efectivo, claro y adaptado a cada oferta.
 
 ## Redacción y estilo
 
+- Estructurar los logros con el **método STAR** (Situación, Tarea, Acciones, Resultado), de forma muy resumida y con cifras cuando sea posible
 - Usar **verbos de acción o sustantivos** para describir funciones y logros (no redactar en primera persona)
   - ✅ "Gestión de equipos de 10 personas" o "Gestioné equipo de 10 personas"
   - ❌ "Me encargaba de gestionar al equipo"

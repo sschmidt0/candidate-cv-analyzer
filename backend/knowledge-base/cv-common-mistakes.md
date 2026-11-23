@@ -2,6 +2,7 @@
 topic: errores-comunes
 subtopic: errores-tipicos-cv
 fuentes: [euncet, barcelona-activa, educaweb]
+actualizado: 2026-11-23
 ---
 
 # Errores comunes en el CV (y cómo evitarlos)

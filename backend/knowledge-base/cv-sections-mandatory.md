@@ -2,6 +2,8 @@
 topic: secciones-del-cv
 subtopic: secciones-obligatorias
 fuentes: [barcelona-activa, gencat, jovecat, educaweb]
+actualizado: 2026-11-23
+fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/es/RF01_CAST(0).pdf ; https://tramits.gencat.cat/es/tramits/tramits-temes/Proves-dacreditacio-de-competencies-en-tecnologies-de-la-informacio-i-la-comunicacio-ACTIC
 ---
 
 # Secciones obligatorias del CV
@@ -91,14 +93,18 @@ Estuve clasificando y ordenando los expedientes y documentos de la oficina.
 - Idioma y nivel: nativo/a, avanzado, intermedio, básico (o niveles MCER: A1, A2, B1, B2, C1, C2)
 - Titulaciones oficiales y año de obtención (First Certificate, DELF, C1 Cambridge, etc.)
 - Estancias en el extranjero o uso profesional del idioma
+- **Catalán y castellano:** en Cataluña el catalán es un requisito habitual. Si no es lengua materna, indicar el nivel y el certificado oficial de la Generalitat (A2, B1, B2, C1, C2 según el MCER)
 
 **Importante:** Ser honesto, pueden hacerse pruebas en la entrevista.
 
+**Equivalencias aproximadas:** básico = A1-A2, intermedio = B1-B2, avanzado = C1-C2. B2 es intermedio-alto, no avanzado. Si se conoce el nivel MCER, es preferible indicarlo.
+
 **Ejemplo:**
 ```
-Castellano / Catalán: Bilingüe nativo
-Inglés: Nivel avanzado – B2 Cambridge (2019)
-Francés: Nivel intermedio
+Castellano: Bilingüe nativo
+Catalán: Nivel C1 – certificado de la Generalitat de Catalunya (2020)
+Inglés: B2 – First Certificate Cambridge (2019)
+Francés: Nivel intermedio (B1)
 ```
 
 ---
@@ -109,6 +115,7 @@ Francés: Nivel intermedio
 - Herramientas, software y lenguajes relevantes para el puesto
 - Nivel: inicial, medio, avanzado (evitar "nivel usuario")
 - Agrupar por categorías si el puesto requiere muchas competencias digitales
+- **Certificado ACTIC** (Acreditació de Competències en Tecnologies de la Informació i la Comunicació, Generalitat de Catalunya), si se tiene: indicar el nivel (básico, medio o avanzado) y el año. Es la acreditación oficial de competencias digitales en Cataluña. Los contenidos de las pruebas se actualizaron con la Orden EMT/47/2026, en vigor desde el 15 de septiembre de 2026
 
 **Ejemplo:**
 ```

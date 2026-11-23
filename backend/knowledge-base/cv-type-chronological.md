@@ -2,6 +2,8 @@
 topic: tipos-de-cv
 subtopic: cronologico-inverso
 fuentes: [barcelona-activa, gencat, jovecat, euncet]
+actualizado: 2026-11-23
+fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/es/RF01_CAST(0).pdf
 ---
 
 # CV Cronológico Inverso
@@ -16,7 +18,7 @@ fuentes: [barcelona-activa, gencat, jovecat, euncet]
 ## Estructura recomendada
 
 1. Datos de contacto
-2. Objetivo profesional (opcional)
+2. Perfil profesional (recomendado) u objetivo profesional
 3. Formación (de más reciente a más antigua)
 4. Experiencia profesional (de más reciente a más antigua)
 5. Idiomas

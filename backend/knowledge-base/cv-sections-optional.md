@@ -2,6 +2,8 @@
 topic: secciones-del-cv
 subtopic: secciones-opcionales
 fuentes: [barcelona-activa, gencat, jovecat, educaweb]
+actualizado: 2026-11-23
+fuentes_url: https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/es/RF01_CAST(0).pdf ; https://store.barcelonactiva.cat/zhofsgdjxfzvjra/pdfs/activitats/cat/RF136_CAT.pdf
 ---
 
 # Secciones opcionales del CV
@@ -32,18 +34,40 @@ del talento y el desarrollo organizacional.
 
 ## 2. Perfil profesional / Resumen ejecutivo
 
-**Cuándo incluirlo:**
+Barcelona Activa lo incluye como apartado estándar del CV. Se recomienda para **cualquier perfil**, no solo para senior.
+
+**Cuándo es especialmente útil:**
 - Perfiles senior o con mucha experiencia
 - Cuando la experiencia es muy variada y necesita contextualización
+- Perfiles junior o en cambio de sector, para orientar al lector sobre el objetivo
 
 **Qué incluir (máximo 4 líneas):**
-- Años de experiencia y área principal
+- Años de experiencia y área principal (o formación y objetivo si hay poca experiencia)
 - Principales competencias o especialidades
 - Propuesta de valor diferencial
+- Adaptarlo a cada oferta
 
 ---
 
-## 3. Competencias y habilidades
+## 3. Logros
+
+Barcelona Activa lo trata como apartado propio del CV. Son los beneficios, aprendizajes o retos superados en una experiencia, descritos de forma muy resumida.
+
+**Cómo redactarlos (método STAR):**
+- **Situación:** contexto en el que se trabajaba
+- **Tarea:** qué había que conseguir
+- **Acciones:** qué se hizo concretamente
+- **Resultado:** qué se logró, con cifras si es posible
+
+**Ejemplo:**
+```
+Reducción del 20% del tiempo de respuesta a clientes (2023) mediante la
+reorganización del circuito de incidencias en un equipo de 6 personas.
+```
+
+---
+
+## 4. Competencias y habilidades
 
 **Tipos:**
 - **Técnicas (hard skills):** conocimientos específicos del sector (gestión de proyectos, auditoría, programación, etc.)
@@ -57,7 +81,7 @@ del talento y el desarrollo organizacional.
 
 ---
 
-## 4. Voluntariado y participación social
+## 5. Voluntariado y participación social
 
 **Cuándo incluirlo:**
 - Cuando refuerza el perfil profesional o demuestra competencias clave
@@ -68,7 +92,7 @@ del talento y el desarrollo organizacional.
 
 ---
 
-## 5. Premios y reconocimientos
+## 6. Premios y reconocimientos
 
 **Cuándo incluirlo:**
 - Solo si son relevantes para el puesto o sector
@@ -78,7 +102,7 @@ del talento y el desarrollo organizacional.
 
 ---
 
-## 6. Publicaciones, ponencias e investigación
+## 7. Publicaciones, ponencias e investigación
 
 **Cuándo incluirlo:**
 - En perfiles académicos, científicos o técnicos con publicaciones
@@ -88,7 +112,7 @@ del talento y el desarrollo organizacional.
 
 ---
 
-## 7. Otros datos / Datos adicionales
+## 8. Otros datos / Datos adicionales
 
 Información complementaria relevante:
 
@@ -102,7 +126,7 @@ Información complementaria relevante:
 
 ---
 
-## 8. Intereses y aficiones
+## 9. Intereses y aficiones
 
 **Cuándo incluirlo:**
 - Si revelan competencias transferibles al puesto (p.ej. deporte de equipo → trabajo en equipo; fotografía → creatividad)
