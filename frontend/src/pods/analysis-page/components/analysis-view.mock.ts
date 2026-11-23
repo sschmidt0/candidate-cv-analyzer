@@ -1,4 +1,4 @@
-import type { AnalysisResult } from "../../types";
+import type { AnalysisResult } from "../../../types";
 
 export const mockResult: AnalysisResult = {
   summary: 'Profesional con experiencia en React y TypeScript.',
