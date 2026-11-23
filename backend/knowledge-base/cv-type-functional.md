@@ -12,7 +12,7 @@ actualizado: 2026-11-23
 - Personas con **experiencia diversa** en varios sectores.
 - Quienes quieren **destacar habilidades** por encima de la trayectoria temporal.
 - Personas en proceso de **reorientación profesional**.
-- Quienes tienen **períodos de inactividad** que quieren disimular.
+- Quienes tienen **períodos de inactividad** y quieren que pesen menos en la lectura del CV, por ejemplo si ese tiempo se dedicó a actividades ajenas al ámbito profesional o a situaciones personales o familiares que no se quieren detallar.
 - Perfiles que priorizan la experiencia sobre la formación.
 
 ## Estructura recomendada
@@ -39,6 +39,14 @@ Función: Gestión de equipos
   - Empresa A (2018–2021): coordinación de un equipo de 5 personas.
   - Empresa B (2015–2018): supervisión de procesos de onboarding.
 ```
+
+## Períodos de inactividad
+
+En el CV cronológico las pausas se ven con facilidad. El funcional las hace menos visibles porque la información se ordena por funciones y no por fechas. Para restarles peso:
+
+- Indicar el tiempo trabajado en cada función o experiencia de forma global (por ejemplo, "5 años") en lugar de fechas exactas de inicio y fin.
+- Poner el foco en lo que se sabe hacer y en la formación o actividades que mantuvieron las competencias activas.
+- Tener preparada una explicación breve de la pausa por si se pregunta en la entrevista.
 
 ## Qué tener preparado antes de redactarlo
 

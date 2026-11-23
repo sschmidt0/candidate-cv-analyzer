@@ -12,7 +12,7 @@ actualizado: 2026-11-23
 - Personas que quieren **demostrar conocimiento profundo de un sector**.
 - Perfiles con experiencia en **varias áreas** dentro del mismo ámbito.
 - Personas en proceso de **reorientación profesional**.
-- Quienes tienen períodos de inactividad que quieren disimular.
+- Quienes tienen períodos de inactividad y quieren que pesen menos en la lectura del CV (como en el funcional, el orden por áreas hace menos visibles las pausas; ver "Períodos de inactividad" en `cv-type-functional.md`).
 - Perfiles que priorizan la experiencia y la polivalencia sobre la formación.
 
 ## Estructura recomendada
