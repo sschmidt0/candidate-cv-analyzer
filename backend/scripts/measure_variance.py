@@ -79,7 +79,9 @@ def extract_metrics(result) -> dict:
     return m
 
 
-async def run_condition(label: str, cv_text: str, job_text: str, runs: int, concurrency: int) -> tuple[list[dict], list[str]]:
+async def run_condition(
+    label: str, cv_text: str, job_text: str, runs: int, concurrency: int, extract=extract_metrics,
+) -> tuple[list[dict], list[str]]:
     sem = asyncio.Semaphore(concurrency)
     done = 0
 
@@ -87,7 +89,7 @@ async def run_condition(label: str, cv_text: str, job_text: str, runs: int, conc
         nonlocal done
         async with sem:
             try:
-                metrics = extract_metrics(await analyze_cv(cv_text, job_text))
+                metrics = extract(await analyze_cv(cv_text, job_text))
             except Exception as exc:  # keep going: one failed call shouldn't discard the others
                 return i, None, f"run {i + 1}: {type(exc).__name__}: {exc}"
             finally:

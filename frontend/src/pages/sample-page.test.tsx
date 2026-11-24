@@ -11,7 +11,7 @@ describe('SamplePage', () => {
       </MemoryRouter>,
     );
     expect(screen.getByText(/Ejemplo con datos ficticios/)).toBeInTheDocument();
-    expect(screen.getByText('Comparación con oferta')).toBeInTheDocument();
+    expect(screen.getByText('Alineación con la oferta')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Analizar mi CV/ })).toHaveAttribute('href', '/busco-trabajo');
   });
 });

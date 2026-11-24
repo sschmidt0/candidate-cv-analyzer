@@ -1,6 +1,7 @@
-import { BarChart3, BookOpen, Info, X } from "lucide-react";
+import { BarChart3, Info, X } from "lucide-react";
 import { useState } from "react";
 import type { AnalysisResult } from "../../../../types";
+import { SourcesChip } from "../shared/sources-chip";
 
 const RUBRICS: Record<string, string> = {
   Experiencia:
@@ -68,10 +69,7 @@ export const SectionScores: React.FC<SectionScoresProps> = ({ result }) => {
           </div>
         ))}
       </div>
-      <div className="analysis__sources">
-        <BookOpen size={12} />
-        <span>Fuentes: Barcelona Activa · Gencat · Educaweb · Euncet</span>
-      </div>
+      <SourcesChip sources={['Barcelona Activa', 'Gencat', 'Educaweb', 'Euncet']} />
     </div>
   );
 };
