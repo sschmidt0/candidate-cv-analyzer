@@ -1,6 +1,5 @@
 import { CheckCircle2, TrendingUp, TriangleAlert } from "lucide-react";
 import type { AnalysisResult } from "../../../../types";
-import { LeadText } from "../shared/lead-text";
 import { SourcesChip } from "../shared/sources-chip";
 
 export interface StrenghtWeaknessProps {
@@ -20,7 +19,7 @@ export const StrenghtWeakness: React.FC<StrenghtWeaknessProps> = ({ result }) =>
             {result.strengths.map((s, i) => (
               <li key={i}>
                 <CheckCircle2 size={16} className="analysis__icon--success" />
-                <LeadText text={s} />
+                <span>{s}</span>
               </li>
             ))}
           </ul>
@@ -35,7 +34,7 @@ export const StrenghtWeakness: React.FC<StrenghtWeaknessProps> = ({ result }) =>
             {result.weaknesses.map((w, i) => (
               <li key={i}>
                 <TriangleAlert size={16} className="analysis__icon--warning" />
-                <LeadText text={w} />
+                <span>{w}</span>
               </li>
             ))}
           </ul>

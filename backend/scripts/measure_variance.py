@@ -48,6 +48,9 @@ Requisitos:
 Se valorará: Kubernetes, mensajería (RabbitMQ/Kafka), experiencia en equipos ágiles.
 """
 
+# A hung API call would otherwise stall the whole experiment: it is recorded as a failed run instead.
+CALL_TIMEOUT_S = 300
+
 NUMERIC_METRICS = ["matchScore"]
 BREAKDOWN_CATEGORIES = [
     "Experiencia relevante",
@@ -89,7 +92,7 @@ async def run_condition(
         nonlocal done
         async with sem:
             try:
-                metrics = extract(await analyze_cv(cv_text, job_text))
+                metrics = extract(await asyncio.wait_for(analyze_cv(cv_text, job_text), timeout=CALL_TIMEOUT_S))
             except Exception as exc:  # keep going: one failed call shouldn't discard the others
                 return i, None, f"run {i + 1}: {type(exc).__name__}: {exc}"
             finally:

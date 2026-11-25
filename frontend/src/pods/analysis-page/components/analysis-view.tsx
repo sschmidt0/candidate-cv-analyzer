@@ -1,3 +1,5 @@
+import { Briefcase } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { AnalysisResult } from '../../../types';
 import './analysis-view.css';
 import './analysis-dashboard.css';
@@ -45,6 +47,13 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({ result, jobText }) =
     <div className="analysis">
       <SectionNav groups={groups} />
       <div className="analysis__content">
+        {!hasOffer && (
+          <div className="analysis__no-offer-note">
+            <Briefcase size={18} />
+            <p>No se proporcionó oferta de empleo. La puntuación refleja la solidez general del CV.</p>
+            <Link to="/busco-trabajo" className="analysis__no-offer-cta">Añadir una oferta</Link>
+          </div>
+        )}
         <ResultsHero result={result} hasOffer={hasOffer} />
         <CvTab result={result} />
         <OfferTab result={result} jobText={jobText} />

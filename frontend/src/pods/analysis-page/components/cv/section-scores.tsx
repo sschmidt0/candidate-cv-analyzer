@@ -5,15 +5,15 @@ import { SourcesChip } from "../shared/sources-chip";
 
 const RUBRICS: Record<string, string> = {
   Experiencia:
-    "0-3: Falta o solo lista puestos sin funciones.\n4-6: Describe funciones pero sin logros cuantificados ni verbos de acción.\n7-8: Funciones claras con verbos de acción, algún logro cuantificado.\n9-10: Todos los puestos con logros cuantificados, progresión profesional visible.\n\nFuente: cv-sections-mandatory, cv-writing-best-practices",
+    "0-3: Falta o solo lista puestos sin funciones.\n4-6: Describe funciones pero sin logros cuantificados ni verbos de acción.\n7-8: Funciones claras con verbos de acción, algún logro cuantificado.\n9-10: Todos los puestos con logros cuantificados, progresión profesional visible.",
   Formación:
-    "0-3: Falta o incluye estudios irrelevantes.\n4-6: Titulación presente pero sin formación complementaria ni fechas completas.\n7-8: Titulación + formación complementaria, fechas y centro correctos.\n9-10: Titulación + certificaciones recientes y relevantes, orden cronológico inverso.\n\nFuente: cv-sections-mandatory",
+    "0-3: Falta o incluye estudios irrelevantes.\n4-6: Titulación presente pero sin formación complementaria ni fechas completas.\n7-8: Titulación + formación complementaria, fechas y centro correctos.\n9-10: Titulación + certificaciones recientes y relevantes, orden cronológico inverso.",
   "Habilidades técnicas":
-    "0-3: Falta o lista genérica sin relación con el puesto.\n4-6: Lista presente pero sin organizar por categoría ni indicar nivel.\n7-8: Habilidades organizadas, relevantes, incluye herramientas específicas.\n9-10: Técnicas + blandas, por categoría, con nivel, alineadas con el sector.\n\nFuente: cv-skills-most-valued",
+    "0-3: Falta o lista genérica sin relación con el puesto.\n4-6: Lista presente pero sin organizar por categoría ni indicar nivel.\n7-8: Habilidades organizadas, relevantes, incluye herramientas específicas.\n9-10: Técnicas + blandas, por categoría, con nivel, alineadas con el sector.",
   Idiomas:
-    "0-3: Falta o lista idiomas sin nivel.\n4-6: Niveles genéricos ('alto', 'medio') sin marco MCER.\n7-8: Niveles según MCER (B2, C1...) para cada idioma.\n9-10: Niveles MCER + certificaciones oficiales con año.\n\nFuente: cv-sections-mandatory",
+    "0-3: Falta o lista idiomas sin nivel.\n4-6: Niveles genéricos ('alto', 'medio') sin marco MCER.\n7-8: Niveles según MCER (B2, C1...) para cada idioma.\n9-10: Niveles MCER + certificaciones oficiales con año.",
   "Diseño y formato":
-    "0-3: Extensión inadecuada, sin estructura visual, difícil de leer.\n4-6: Estructura básica pero con problemas de márgenes, fuentes o headings.\n7-8: 1-2 páginas, headings claros, márgenes correctos, compatible con ATS.\n9-10: Diseño profesional, tipografía legible, espaciado correcto, 100% ATS.\n\nFuente: cv-design-and-format",
+    "0-3: Extensión inadecuada, sin estructura visual, difícil de leer.\n4-6: Estructura básica pero con problemas de márgenes, fuentes o títulos de sección.\n7-8: 1-2 páginas, títulos de sección claros, márgenes correctos, compatible con ATS.\n9-10: Diseño profesional, tipografía legible, espaciado correcto, 100% ATS.",
 };
 
 export interface SectionScoresProps {

@@ -29,13 +29,6 @@ export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
 
     return (
         <>
-            {!hasOffer && (
-                <div className="analysis__no-offer-note">
-                    <Briefcase size={18} />
-                    <p>No se proporcionó oferta de empleo. La puntuación refleja la solidez general del CV.</p>
-                </div>
-            )}
-
             {/* Score Breakdown */}
             {result.matchScoreBreakdown.length > 0 && (
                 <section id="desglose" className="analysis__anchor">

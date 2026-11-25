@@ -7,11 +7,16 @@ do the same weaknesses, suggestions, gaps and rewritten bullets come back in eve
 Usage (from the backend/ folder):
     uv run python scripts/measure_content_overlap.py
     uv run python scripts/measure_content_overlap.py --runs 10 --cv test-assets/cv-borderline-mid-python.pdf
-    uv run python scripts/measure_content_overlap.py --threshold 0.75
+    uv run python scripts/measure_content_overlap.py --threshold 0.75 --from-json eval-results/<run>-content/items.json
+
+--from-json re-scores the runs saved in an earlier items.json with a different threshold, without new
+analyses (only the embeddings are requested again).
 
 How it compares items between two runs A and B:
 - Free-text items (weaknesses, suggestions...) are embedded (OpenAI text-embedding-3-small, the
   same model as the RAG) and an item of A "recurs" in B if its best cosine match in B is >= threshold.
+  The default 0.7 was checked by eye on Spanish CV findings: pairs about the same issue scored 0.71-0.79,
+  pairs about different issues 0.52-0.58. At 0.8 even the same finding often counts as different.
 - Exact items (keywords, the CV excerpt a bullet or tone issue quotes) are compared as normalized strings.
 
 Metrics per field, averaged over all ordered pairs of runs:
@@ -249,13 +254,29 @@ async def main() -> None:
     parser.add_argument("--concurrency", type=int, default=3, help="parallel LLM calls (default 3)")
     parser.add_argument("--cv", type=Path, default=DEFAULT_CV, help="CV file to analyze (PDF or DOCX)")
     parser.add_argument("--job-file", type=Path, help="text file with the job offer (default: built-in Python backend offer)")
-    parser.add_argument("--threshold", type=float, default=0.8, help="cosine similarity that counts as 'same finding' (default 0.8)")
+    parser.add_argument("--threshold", type=float, default=0.7, help="cosine similarity that counts as 'same finding' (default 0.7)")
+    parser.add_argument("--only-with-offer", action="store_true", help="skip the without-offer condition (halves the cost)")
+    parser.add_argument("--label", default="", help="suffix for the output folder, e.g. the prompt variant being measured")
+    parser.add_argument("--from-json", type=Path, help="items.json of an earlier run: re-score it instead of analyzing again")
     args = parser.parse_args()
 
     if not settings.openai_api_key:
         sys.exit("OPENAI_API_KEY is needed for the embeddings (set it in backend/.env).")
     if args.runs < 2:
         sys.exit("--runs must be at least 2 to compare runs.")
+
+    if args.from_json:
+        saved = json.loads(args.from_json.read_text(encoding="utf-8"))
+        meta = {**saved["meta"], "threshold": args.threshold, "date": datetime.now().strftime("%Y-%m-%d %H:%M")}
+        raw = saved["runs"]
+        conditions = {
+            label: [analyze_field(f, runs, embed_all(runs), args.threshold) for f in FIELDS]
+            for label, runs in raw.items()
+        }
+        out_dir = OUTPUT_DIR / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-content"
+        write_outputs(out_dir, meta, conditions, raw)
+        print(f"Report: {out_dir / 'report.html'}")
+        return
 
     cv = parse_cv_file(args.cv.read_bytes(), args.cv.name)
     job_text = args.job_file.read_text(encoding="utf-8") if args.job_file else DEFAULT_JOB
@@ -266,7 +287,8 @@ async def main() -> None:
 
     conditions: dict[str, list[dict]] = {}
     raw: dict[str, list[dict]] = {}
-    for label, job in (("With job offer", job_text), ("Without job offer", "")):
+    to_run = [("With job offer", job_text)] + ([] if args.only_with_offer else [("Without job offer", "")])
+    for label, job in to_run:
         print(f"{label}: {args.runs} runs, {args.concurrency} at a time")
         runs, errors = await run_condition(label, cv.text, job, args.runs, args.concurrency, extract=extract_texts)
         for e in errors:
@@ -280,7 +302,8 @@ async def main() -> None:
 
     if not conditions:
         sys.exit("No condition had enough successful runs.")
-    out_dir = OUTPUT_DIR / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-content"
+    suffix = f"-{args.label}" if args.label else ""
+    out_dir = OUTPUT_DIR / f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-content{suffix}"
     write_outputs(out_dir, meta, conditions, raw)
     print(f"\nReport: {out_dir / 'report.html'}")
 

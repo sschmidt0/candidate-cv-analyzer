@@ -14,7 +14,7 @@ export const AtsChecklist: React.FC<AtsChecklistProps> = ({ result }) => {
     <div className="analysis__card">
       <div className="analysis__card-header">
         <ShieldCheck size={20} />
-        <h3>Compatibilidad ATS (Sistema de Gestión de Candidatos)</h3>
+        <h3>Compatibilidad ATS (Sistema de seguimiento de candidatos)</h3>
         <span className={`analysis__pill ${failed ? 'analysis__pill--danger' : 'analysis__pill--success'}`}>
           {items.length - failed}/{items.length} OK
         </span>
