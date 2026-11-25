@@ -363,3 +363,32 @@
 }
 
 .analysis__no-offer-cta:hover { background: var(--color-primary-dark); color: white; }
+
+/* Weaknesses grouped by scored section */
+.analysis__weakness {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.analysis__weakness-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-warning-dark);
+}
+
+.analysis__weakness-score {
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  letter-spacing: 0;
+}
+
+.analysis__weakness-score--high { background: var(--color-success-light); color: #065f46; }
+.analysis__weakness-score--mid { background: var(--color-warning-light); color: var(--color-warning-dark); }
+.analysis__weakness-score--low { background: var(--color-danger-light); color: #991b1b; }

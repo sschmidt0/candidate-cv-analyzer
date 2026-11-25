@@ -6,6 +6,17 @@ export interface StrenghtWeaknessProps {
   result: AnalysisResult;
 }
 
+const tone = (score: number) => (score >= 7 ? 'high' : score >= 4 ? 'mid' : 'low');
+
+/** Weaknesses arrive as "<Sección>: <detalle>"; split off the prefix only when it names a scored section. */
+const parseWeakness = (text: string, result: AnalysisResult) => {
+  const idx = text.indexOf(': ');
+  if (idx <= 0) return null;
+  const name = text.slice(0, idx).trim().toLowerCase();
+  const match = result.sectionScores.find((ss) => ss.section.toLowerCase() === name);
+  return match ? { section: match.section, score: match.score, detail: text.slice(idx + 2) } : null;
+};
+
 export const StrenghtWeakness: React.FC<StrenghtWeaknessProps> = ({ result }) => {
   return (
     <>
@@ -31,12 +42,27 @@ export const StrenghtWeakness: React.FC<StrenghtWeaknessProps> = ({ result }) =>
             <h3>Áreas de mejora</h3>
           </div>
           <ul className="analysis__list">
-            {result.weaknesses.map((w, i) => (
-              <li key={i}>
-                <TriangleAlert size={16} className="analysis__icon--warning" />
-                <span>{w}</span>
-              </li>
-            ))}
+            {result.weaknesses.map((w, i) => {
+              const parsed = parseWeakness(w, result);
+              return (
+                <li key={i}>
+                  <TriangleAlert size={16} className="analysis__icon--warning" />
+                  {parsed ? (
+                    <div className="analysis__weakness">
+                      <span className="analysis__weakness-head">
+                        {parsed.section}
+                        <span className={`analysis__weakness-score analysis__weakness-score--${tone(parsed.score)}`}>
+                          {parsed.score}/10
+                        </span>
+                      </span>
+                      <span>{parsed.detail}</span>
+                    </div>
+                  ) : (
+                    <span>{w}</span>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

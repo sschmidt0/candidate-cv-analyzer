@@ -40,6 +40,18 @@ describe('AnalysisView', () => {
     });
   });
 
+  it('splits "<Sección>: detalle" weaknesses into a section label with its score', () => {
+    renderView({ weaknesses: ['Idiomas: no indican nivel según el MCER'] });
+    expect(screen.getByText('no indican nivel según el MCER')).toBeInTheDocument();
+    expect(document.querySelector('.analysis__weakness-head')?.textContent).toBe('Idiomas4/10');
+  });
+
+  it('keeps weaknesses without a known section prefix as plain text', () => {
+    renderView({ weaknesses: ['Otro: texto libre'] });
+    expect(screen.getByText('Otro: texto libre')).toBeInTheDocument();
+    expect(document.querySelector('.analysis__weakness')).toBeNull();
+  });
+
   it('renders keywords (offer tab)', () => {
     renderViewWithOffer();
     switchToOfferTabWithJob();
