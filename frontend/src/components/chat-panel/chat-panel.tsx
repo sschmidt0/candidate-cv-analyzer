@@ -53,7 +53,8 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ cvText, jobText = '', anal
   const suggestions = useMemo(() => buildSuggestions(analysis), [analysis]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    messagesEndRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
   }, [messages]);
 
   const sendMessage = (text?: string) => {
