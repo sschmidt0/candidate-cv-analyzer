@@ -41,6 +41,10 @@ function buildSuggestions(analysis: AnalysisResult | null): string[] {
   return suggestions;
 }
 
+function createMessage(role: ChatMessage['role'], content: string): ChatMessage {
+  return { id: crypto.randomUUID(), role, content, timestamp: new Date() };
+}
+
 export const ChatPanel: React.FC<ChatPanelProps> = ({ cvText, jobText = '', analysis, messages, onMessagesChange }) => {
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -56,20 +60,9 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ cvText, jobText = '', anal
     const content = text ?? input.trim();
     if (!content || isTyping) return;
 
-    const userMsg: ChatMessage = {
-      id: Date.now().toString(),
-      role: 'user',
-      content,
-      timestamp: new Date(),
-    };
-
-    const botMsgId = (Date.now() + 1).toString();
-    const botPlaceholder: ChatMessage = {
-      id: botMsgId,
-      role: 'assistant',
-      content: '',
-      timestamp: new Date(),
-    };
+    const userMsg = createMessage('user', content);
+    const botPlaceholder = createMessage('assistant', '');
+    const botMsgId = botPlaceholder.id;
 
     onMessagesChange((prev) => [...prev, userMsg, botPlaceholder]);
     setInput('');
