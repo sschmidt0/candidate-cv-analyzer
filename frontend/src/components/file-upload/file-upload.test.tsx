@@ -4,11 +4,11 @@ import userEvent from '@testing-library/user-event';
 import { FileUpload } from './file-upload';
 import type { UploadedFile } from '../../types';
 
-const makeFile = (name: string, size = 1024, type = 'application/pdf'): File =>
+const makeFile = (name: string, type = 'application/pdf'): File =>
   new File(['content'], name, { type, lastModified: Date.now() });
 
 const makeUploadedFile = (name: string, size = 1024): UploadedFile => ({
-  file: makeFile(name, size),
+  file: makeFile(name),
   name,
   size,
   type: 'application/pdf',

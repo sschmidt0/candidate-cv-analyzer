@@ -29,11 +29,8 @@ Same as `factory/checks.sh`:
 
 ```bash
 cd backend && uv run pytest
-cd frontend && npm test
+cd frontend && npm run lint && npm run build && npm test
 ```
-
-`npm run lint` and `npm run build` currently fail on `main` (pre-existing); don't
-make them worse, and fix them if asked.
 
 ## Software factory
 

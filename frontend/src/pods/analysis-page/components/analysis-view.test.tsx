@@ -3,21 +3,17 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { AnalysisView } from './analysis-view';
 import { mockResult } from './analysis-view.mock';
+import type { AnalysisResult } from '../../../types';
 
-const renderView = (overrides = {}) =>
+const renderView = (overrides: Partial<AnalysisResult> = {}) =>
   render(<MemoryRouter><AnalysisView result={{ ...mockResult, ...overrides }} jobText="" /></MemoryRouter>);
 
-const renderViewWithOffer = (overrides = {}) =>
+const renderViewWithOffer = (overrides: Partial<AnalysisResult> = {}) =>
   render(<MemoryRouter><AnalysisView result={{ ...mockResult, ...overrides }} jobText="Oferta de ejemplo" /></MemoryRouter>);
-
-const switchToOfferTab = () => undefined;
-
-const switchToOfferTabWithJob = () => undefined;
 
 describe('AnalysisView', () => {
   it('renders the match score (offer tab)', () => {
     renderView();
-    switchToOfferTab();
     expect(screen.getAllByText('72%').length).toBeGreaterThan(0);
   });
 
@@ -28,14 +24,14 @@ describe('AnalysisView', () => {
 
   it('renders all strengths', () => {
     renderView();
-    mockResult.strengths.forEach((s: string) => {
+    mockResult.strengths.forEach((s) => {
       expect(screen.getByText(s)).toBeInTheDocument();
     });
   });
 
   it('renders all weaknesses', () => {
     renderView();
-    mockResult.weaknesses.forEach((w: string) => {
+    mockResult.weaknesses.forEach((w) => {
       expect(screen.getByText(w)).toBeInTheDocument();
     });
   });
@@ -54,7 +50,6 @@ describe('AnalysisView', () => {
 
   it('renders keywords (offer tab)', () => {
     renderViewWithOffer();
-    switchToOfferTabWithJob();
     expect(screen.getByText('React')).toBeInTheDocument();
     expect(screen.getByText('GraphQL')).toBeInTheDocument();
   });
@@ -70,14 +65,13 @@ describe('AnalysisView', () => {
 
   it('renders all suggestions', () => {
     renderView();
-    mockResult.suggestions.forEach((s: string) => {
+    mockResult.suggestions.forEach((s) => {
       expect(screen.getByText(s)).toBeInTheDocument();
     });
   });
 
   it('renders all interview questions (offer tab)', () => {
     renderView();
-    switchToOfferTab();
     mockResult.interviewQuestions.forEach((q: string) => {
       expect(screen.getByText(q)).toBeInTheDocument();
     });
@@ -85,48 +79,42 @@ describe('AnalysisView', () => {
 
   it('renders offerSuggestions when offer is provided', () => {
     renderViewWithOffer();
-    switchToOfferTabWithJob();
-    mockResult.offerSuggestions.forEach((s: string) => {
+    mockResult.offerSuggestions.forEach((s) => {
       expect(screen.getByText(s)).toBeInTheDocument();
     });
   });
 
   it('does not render offerSuggestions when no offer', () => {
     renderView();
-    switchToOfferTab();
-    mockResult.offerSuggestions.forEach((s: string) => {
+    mockResult.offerSuggestions.forEach((s) => {
       expect(screen.queryByText(s)).not.toBeInTheDocument();
     });
   });
 
   it('applies success score color when matchScore >= 80', () => {
     renderView({ matchScore: 85 });
-    switchToOfferTab();
     expect(screen.getAllByText('85%').length).toBeGreaterThan(0);
   });
 
   it('applies danger score color when matchScore < 50', () => {
     renderView({ matchScore: 30 });
-    switchToOfferTab();
     expect(screen.getAllByText('30%').length).toBeGreaterThan(0);
   });
 
   it('shows no-offer note when jobText is empty', () => {
     renderView();
-    switchToOfferTab();
     expect(screen.getByText(/No se proporcionó oferta/i)).toBeInTheDocument();
   });
 
   it('does not show no-offer note when jobText is provided', () => {
     renderViewWithOffer();
-    switchToOfferTabWithJob();
     expect(screen.queryByText(/No se proporcionó oferta/i)).not.toBeInTheDocument();
   });
 
   it('renders section scores with bar and comment', () => {
     renderView();
     expect(screen.getByText('Puntuación por secciones')).toBeInTheDocument();
-    mockResult.sectionScores.forEach((ss: any) => {
+    mockResult.sectionScores.forEach((ss) => {
       expect(screen.getByText(`${ss.score}/10`)).toBeInTheDocument();
       expect(screen.getAllByText(ss.comment).length).toBeGreaterThan(0);
     });
@@ -134,7 +122,7 @@ describe('AnalysisView', () => {
 
   it('renders tone issues with original and suggestion', () => {
     renderView();
-    mockResult.toneIssues.forEach((t: any) => {
+    mockResult.toneIssues.forEach((t) => {
       expect(screen.getByText(`"${t.original}"`)).toBeInTheDocument();
       expect(screen.getByText(t.issue)).toBeInTheDocument();
       expect(screen.getByText(t.suggestion)).toBeInTheDocument();
@@ -143,7 +131,7 @@ describe('AnalysisView', () => {
 
   it('renders ATS checklist items', () => {
     renderView();
-    mockResult.atsChecklist.forEach((item: any) => {
+    mockResult.atsChecklist.forEach((item) => {
       expect(screen.getByText(item.label)).toBeInTheDocument();
       expect(screen.getByText(item.detail)).toBeInTheDocument();
     });
@@ -151,9 +139,8 @@ describe('AnalysisView', () => {
 
   it('renders score breakdown in offer tab', () => {
     renderView();
-    switchToOfferTab();
     expect(screen.getByText('Desglose de la puntuación')).toBeInTheDocument();
-    mockResult.matchScoreBreakdown.forEach((item: any) => {
+    mockResult.matchScoreBreakdown.forEach((item) => {
       expect(screen.getByText(item.category)).toBeInTheDocument();
       expect(screen.getAllByText(item.comment).length).toBeGreaterThan(0);
     });
@@ -161,7 +148,6 @@ describe('AnalysisView', () => {
 
   it('toggles score info panel on info button click', () => {
     renderView();
-    switchToOfferTab();
     expect(screen.queryByText(/¿Cómo se calcula la puntuación/)).not.toBeInTheDocument();
     fireEvent.click(screen.getByLabelText('Cómo se calcula la puntuación'));
     expect(screen.getByText(/¿Cómo se calcula la puntuación/)).toBeInTheDocument();
@@ -171,7 +157,6 @@ describe('AnalysisView', () => {
 
   it('renders competitiveness level in offer tab', () => {
     renderViewWithOffer();
-    switchToOfferTabWithJob();
     expect(screen.getByText('Nivel de competitividad')).toBeInTheDocument();
     expect(screen.getByText('Medio')).toBeInTheDocument();
     expect(screen.getByText(mockResult.competitiveness!.summary)).toBeInTheDocument();
@@ -179,9 +164,8 @@ describe('AnalysisView', () => {
 
   it('renders gap analysis items in offer tab', () => {
     renderViewWithOffer();
-    switchToOfferTabWithJob();
     expect(screen.getByText('Análisis de brechas')).toBeInTheDocument();
-    mockResult.gapAnalysis.forEach((gap: any) => {
+    mockResult.gapAnalysis.forEach((gap) => {
       expect(screen.getAllByText(gap.requirement).length).toBeGreaterThan(0);
       expect(screen.getByText(gap.detail)).toBeInTheDocument();
       expect(screen.getByText(gap.advice)).toBeInTheDocument();

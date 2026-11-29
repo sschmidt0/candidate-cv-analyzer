@@ -13,11 +13,11 @@ echo "== backend: install + tests =="
   uv run pytest -q
 )
 
-echo "== frontend: install + tests =="
+echo "== frontend: install + lint + build + tests =="
 (
   cd frontend
   npm ci --prefer-offline --no-audit --no-fund
-  # TODO: add `npm run lint` and `npm run build` once main passes them (8 lint errors,
-  # tsc errors in file-upload.test.tsx and vite.config.ts when this was installed)
+  npm run lint
+  npm run build
   npm test
 )
