@@ -32,6 +32,13 @@ cd backend && uv run pytest
 cd frontend && npm run lint && npm run build && npm test
 ```
 
+## Frontend styling
+
+Colors, radii and shadows come from the tokens in `:root` in `frontend/src/index.css`;
+a new value becomes a new token there, not a literal in component CSS. The shared
+`:focus-visible` and `prefers-reduced-motion` rules live in the same file.
+`frontend/src/styles.test.ts` fails if a component CSS file uses a raw color.
+
 ## Software factory
 
 `/factory run` builds every open GitHub issue labeled `factory` through
