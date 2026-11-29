@@ -27,7 +27,7 @@ export default function SamplePage() {
         <span style={{ flex: 1, minWidth: 220 }}>
           <strong>Ejemplo con datos ficticios.</strong> Así se ve el análisis de un CV y una oferta.
         </span>
-        <Link to="/busco-trabajo" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', fontWeight: 600 }}>
+        <Link to="/busco-trabajo" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.375rem', fontWeight: 600, color: 'var(--color-primary-dark)' }}>
           Analizar mi CV <ArrowRight size={16} />
         </Link>
       </div>

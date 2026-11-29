@@ -39,7 +39,8 @@ export const SectionNav: React.FC<SectionNavProps> = ({ groups }) => {
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setActive(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const reduceMotion = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
   return (
