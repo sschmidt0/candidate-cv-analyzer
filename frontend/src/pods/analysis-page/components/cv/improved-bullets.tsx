@@ -54,6 +54,27 @@ export const ImprovedBullets: React.FC<ImprovedBulletsProps> = ({ results }) => 
             })}
           </div>
         ))}
+        {results.toneIssues.length > 0 && (
+          <div className="analysis__bullets-section">
+            <h4 className="analysis__bullets-section-title">Tono y lenguaje</h4>
+            {results.toneIssues.map((t, i) => (
+              <div key={i} className="analysis__bullet">
+                <div className="analysis__bullet-original">
+                  <span className="analysis__bullet-tag analysis__bullet-tag--before">Antes</span>{' '}
+                  <span className="analysis__tone-issue-badge">{t.issue}</span>
+                  <p>{t.original}</p>
+                </div>
+                <div className="analysis__bullet-arrow">
+                  <ArrowRight size={16} />
+                </div>
+                <div className="analysis__bullet-improved">
+                  <span className="analysis__bullet-tag analysis__bullet-tag--after">Después</span>
+                  <p>{t.suggestion}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
       <SourcesChip sources={['Barcelona Activa', 'Gencat', 'Educaweb', 'Euncet']} />
     </div>
