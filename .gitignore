@@ -56,3 +56,7 @@ Thumbs.db
 
 # Output of scripts/measure_variance.py
 eval-results/
+
+# ── Software factory ──────────────────────────────────
+/factory/jobs/
+/.worktrees/
