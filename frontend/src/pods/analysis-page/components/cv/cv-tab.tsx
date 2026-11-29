@@ -1,4 +1,3 @@
-
 import type { AnalysisResult } from '../../../../types';
 import '../analysis-view.css';
 import { AtsChecklist } from './ats-checklist';
@@ -17,13 +16,13 @@ export const CvTab: React.FC<CvTabProps> = ({ result }) => {
 
   return (
     <>
-      <Summary summary={result.summary} />
-      <StrenghtWeakness result={result} />
-      <ImprovedBullets results={result} />
-      <SectionScores result={result} />
-      <ToneLanguage result={result} />
-      <AtsChecklist result={result} />
-      <Suggestions result={result} />
+      <section id="resumen" className="analysis__anchor"><Summary summary={result.summary} /></section>
+      <section id="fortalezas" className="analysis__anchor"><StrenghtWeakness result={result} /></section>
+      <section id="sugerencias" className="analysis__anchor"><Suggestions result={result} /></section>
+      <section id="reescrito" className="analysis__anchor"><ImprovedBullets results={result} /></section>
+      <section id="secciones" className="analysis__anchor"><SectionScores result={result} /></section>
+      <section id="tono" className="analysis__anchor"><ToneLanguage result={result} /></section>
+      <section id="ats" className="analysis__anchor"><AtsChecklist result={result} /></section>
     </>
   )
 }

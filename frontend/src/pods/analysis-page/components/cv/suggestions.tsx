@@ -1,5 +1,6 @@
-import { BookOpen, Lightbulb } from "lucide-react";
+import { Lightbulb } from "lucide-react";
 import type { AnalysisResult } from "../../../../types";
+import { SourcesChip } from "../shared/sources-chip";
 
 export interface SuggestionsProps {
   result: AnalysisResult;
@@ -17,10 +18,7 @@ export const Suggestions: React.FC<SuggestionsProps> = ({ result }) => {
           <li key={i}>{s}</li>
         ))}
       </ol>
-      <div className="analysis__sources">
-        <BookOpen size={12} />
-        <span>Fuentes: Barcelona Activa · Gencat · Educaweb · Euncet</span>
-      </div>
+      <SourcesChip sources={['Barcelona Activa', 'Gencat', 'Educaweb', 'Euncet']} />
     </div>
   )
 }

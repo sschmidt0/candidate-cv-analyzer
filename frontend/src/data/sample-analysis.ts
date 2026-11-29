@@ -13,10 +13,11 @@ export const SAMPLE_ANALYSIS: AnalysisResult = {
     'Longitud adecuada: una página',
   ],
   weaknesses: [
-    'No se mencionan pruebas automatizadas ni frameworks de testing',
-    'Los idiomas no indican nivel (MCER)',
-    'Varias frases empiezan con verbos débiles ("Responsable de…", "Participé en…")',
-    'Falta un resumen de perfil en la cabecera',
+    'Experiencia: varias frases empiezan con verbos débiles ("Responsable de…", "Participé en…") y faltan resultados medibles',
+    'Formación: sin cursos ni certificaciones complementarias recientes',
+    'Habilidades técnicas: no se mencionan pruebas automatizadas ni frameworks de testing',
+    'Idiomas: no indican nivel según el MCER',
+    'Diseño y formato: falta un resumen de perfil en la cabecera y la tabla de habilidades puede confundir a algunos ATS',
   ],
   matchScore: 72,
   matchScoreBreakdown: [

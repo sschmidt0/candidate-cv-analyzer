@@ -20,7 +20,8 @@ Análisis Estructurado:
         - **Formato y diseño:** ¿Longitud apropiada? ¿Legible? ¿Compatible con ATS?
         - **Skills:** ¿Incluye habilidades técnicas y blandas valoradas por el mercado?
     *   **Para cada fortaleza:** cita la evidencia concreta del CV (sección y dato) + el criterio que cumple. Ejemplo: "Cuantifica logros en Experiencia (reducción del 40% en tiempos de carga) — best practice de impacto medible."
-    *   **Para cada debilidad:** indica qué falta o es mejorable, la sección afectada y el criterio incumplido. Ejemplo: "No especifica niveles de idiomas según MCER (sección Idiomas) — requisito de secciones obligatorias."
+    *   **Debilidades: EXACTAMENTE 5, una por cada sección del CV, en este orden:** Experiencia, Formación, Habilidades técnicas, Idiomas, Diseño y formato (las mismas 5 secciones que puntúas en Section Scores). Cada debilidad empieza con el nombre de la sección seguido de dos puntos (ejemplo: "Idiomas: ..."). Para cada sección elige el problema más importante de esa sección, aunque sea menor; si la sección no existe en el CV, la debilidad es que falta. No omitas ninguna sección ni añadas más de una debilidad por sección.
+    *   **Para cada debilidad:** indica qué falta o es mejorable, la sección afectada y el criterio incumplido. Ejemplo: "Idiomas: no especifica niveles según MCER — requisito de secciones obligatorias."
     *   No repitas en weaknesses lo que ya se cubra en Suggestions o ATS Checklist. Cada debilidad debe ser un hallazgo distinto.
 
 1.  **Match Score (0-100) con desglose:**

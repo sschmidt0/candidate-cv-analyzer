@@ -1,9 +1,19 @@
-import { ArrowRight, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { AnalysisResult } from "../../../../types";
+import { SourcesChip } from "../shared/sources-chip";
+import { wordDiff, type DiffToken } from "../shared/word-diff";
 
 export interface ImprovedBulletsProps {
   results: AnalysisResult;
 }
+
+const Diff: React.FC<{ tokens: DiffToken[]; kind: 'del' | 'ins' }> = ({ tokens, kind }) => (
+  <p>
+    {tokens.map((t, i) =>
+      t.changed ? <mark key={i} className={`analysis__diff analysis__diff--${kind}`}>{t.text}</mark> : t.text
+    )}
+  </p>
+);
 
 export const ImprovedBullets: React.FC<ImprovedBulletsProps> = ({ results }) => {
   return (
@@ -24,28 +34,28 @@ export const ImprovedBullets: React.FC<ImprovedBulletsProps> = ({ results }) => 
         ).map(([section, bullets]) => (
           <div key={section} className="analysis__bullets-section">
             <h4 className="analysis__bullets-section-title">{section}</h4>
-            {bullets.map((b, i) => (
-              <div key={i} className="analysis__bullet">
-                <div className="analysis__bullet-original">
-                  <span className="analysis__bullet-tag analysis__bullet-tag--before">Antes</span>
-                  <p>{b.original}</p>
+            {bullets.map((b, i) => {
+              const diff = wordDiff(b.original, b.improved);
+              return (
+                <div key={i} className="analysis__bullet">
+                  <div className="analysis__bullet-original">
+                    <span className="analysis__bullet-tag analysis__bullet-tag--before">Antes</span>
+                    <Diff tokens={diff.before} kind="del" />
+                  </div>
+                  <div className="analysis__bullet-arrow">
+                    <ArrowRight size={16} />
+                  </div>
+                  <div className="analysis__bullet-improved">
+                    <span className="analysis__bullet-tag analysis__bullet-tag--after">Después</span>
+                    <Diff tokens={diff.after} kind="ins" />
+                  </div>
                 </div>
-                <div className="analysis__bullet-arrow">
-                  <ArrowRight size={16} />
-                </div>
-                <div className="analysis__bullet-improved">
-                  <span className="analysis__bullet-tag analysis__bullet-tag--after">Después</span>
-                  <p>{b.improved}</p>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ))}
       </div>
-      <div className="analysis__sources">
-        <BookOpen size={12} />
-        <span>Fuentes: Barcelona Activa · Gencat · Educaweb · Euncet</span>
-      </div>
+      <SourcesChip sources={['Barcelona Activa', 'Gencat', 'Educaweb', 'Euncet']} />
     </div>
   )
 }

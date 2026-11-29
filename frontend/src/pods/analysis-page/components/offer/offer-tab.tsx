@@ -2,16 +2,13 @@ import {
     AlertTriangle,
     Briefcase,
     CheckCircle2,
-    Info,
     Lightbulb,
     MessageSquare,
     Search,
     Shield,
     Tag,
-    X,
     XCircle,
 } from 'lucide-react';
-import { useState } from 'react';
 import type { AnalysisResult } from '../../../../types';
 import '../analysis-view.css';
 
@@ -29,89 +26,12 @@ export interface OfferTabProps {
 
 export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
     const hasOffer = jobText.trim().length > 0;
-    const [showScoreInfo, setShowScoreInfo] = useState(false);
-
-    const scoreColor =
-        result.matchScore >= 80
-            ? 'var(--color-success)'
-            : result.matchScore >= 50
-                ? 'var(--color-warning)'
-                : 'var(--color-danger)';
 
     return (
         <>
-            {!hasOffer && (
-                <div className="analysis__no-offer-note">
-                    <Briefcase size={18} />
-                    <p>No se proporcionó oferta de empleo. La puntuación refleja la solidez general del CV.</p>
-                </div>
-            )}
-
-            {/* Match Score */}
-            <div className="analysis__card analysis__score-card">
-                <div className="analysis__score-ring" style={{ '--score-color': scoreColor, '--score': result.matchScore } as React.CSSProperties}>
-                    <svg viewBox="0 0 120 120">
-                        <circle cx="60" cy="60" r="52" className="analysis__score-bg" />
-                        <circle
-                            cx="60"
-                            cy="60"
-                            r="52"
-                            className="analysis__score-fill"
-                            strokeDasharray={`${(result.matchScore / 100) * 327} 327`}
-                        />
-                    </svg>
-                    <div className="analysis__score-value">
-                        <span className="analysis__score-number">{result.matchScore}%</span>
-                        <span className="analysis__score-label">{hasOffer ? 'Match' : 'Score'}</span>
-                    </div>
-                </div>
-                <div className="analysis__score-text">
-                    <h3>
-                        {hasOffer ? 'Alineación con la oferta' : 'Solidez del CV'}
-                        <button
-                            className="analysis__score-info-btn"
-                            onClick={() => setShowScoreInfo(!showScoreInfo)}
-                            aria-label="Cómo se calcula la puntuación"
-                        >
-                            <Info size={15} />
-                        </button>
-                    </h3>
-                    {hasOffer ? (
-                        <p>Tu perfil tiene un <strong>{result.matchScore}% de compatibilidad</strong> con la oferta analizada.</p>
-                    ) : (
-                        <p>Tu CV tiene una puntuación general de <strong>{result.matchScore}/100</strong>.</p>
-                    )}
-                </div>
-            </div>
-
-            {/* Score info panel */}
-            {showScoreInfo && (
-                <div className="analysis__card analysis__score-info-panel">
-                    <button
-                        className="analysis__score-info-close"
-                        onClick={() => setShowScoreInfo(false)}
-                        aria-label="Cerrar"
-                    >
-                        <X size={14} />
-                    </button>
-                    <h4>¿Cómo se calcula la puntuación?</h4>
-                    <p>
-                        {hasOffer
-                            ? 'La puntuación es una media ponderada de 4 categorías que evalúan la compatibilidad de tu CV con la oferta:'
-                            : 'La puntuación es una media ponderada de 4 categorías que evalúan la solidez general de tu CV:'}
-                    </p>
-                    <ul>
-                        <li><strong>Experiencia relevante (30%)</strong> — Alineación de la experiencia laboral con el puesto: sector, años y responsabilidades.</li>
-                        <li><strong>Habilidades y tecnologías (30%)</strong> — Coincidencia de habilidades técnicas y blandas con las requeridas.</li>
-                        <li><strong>Formación y certificaciones (20%)</strong> — Adecuación de la titulación y formación complementaria.</li>
-                        <li><strong>Presentación y formato (20%)</strong> — Estructura, legibilidad, longitud y compatibilidad ATS.</li>
-                    </ul>
-                    <p className="analysis__score-info-note">Fórmula: (Experiencia × 0.3) + (Habilidades × 0.3) + (Formación × 0.2) + (Formato × 0.2)</p>
-                </div>
-            )}
-
             {/* Score Breakdown */}
             {result.matchScoreBreakdown.length > 0 && (
+                <section id="desglose" className="analysis__anchor">
                 <div className="analysis__card">
                     <div className="analysis__card-header">
                         <Briefcase size={20} />
@@ -138,9 +58,11 @@ export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
                         ))}
                     </div>
                 </div>
+                </section>
             )}
 
             {/* Keywords */}
+            <section id="palabras-clave" className="analysis__anchor">
             <div className="analysis__card">
                 <div className="analysis__card-header">
                     <Tag size={20} />
@@ -164,9 +86,11 @@ export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
                     ))}
                 </div>
             </div>
+            </section>
 
             {/* Competitiveness Level */}
             {hasOffer && result.competitiveness && (
+                <section id="competitividad" className="analysis__anchor">
                 <div className={`analysis__card analysis__competitiveness analysis__competitiveness--${result.competitiveness.level}`}>
                     <div className="analysis__card-header">
                         <Shield size={20} />
@@ -177,10 +101,12 @@ export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
                     </div>
                     <p className="analysis__competitiveness-summary">{result.competitiveness.summary}</p>
                 </div>
+                </section>
             )}
 
             {/* Gap Analysis */}
             {hasOffer && result.gapAnalysis.length > 0 && (
+                <section id="brechas" className="analysis__anchor">
                 <div className="analysis__card">
                     <div className="analysis__card-header">
                         <Search size={20} />
@@ -207,10 +133,12 @@ export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
                         ))}
                     </div>
                 </div>
+                </section>
             )}
 
             {/* Offer Suggestions */}
             {hasOffer && result.offerSuggestions.length > 0 && (
+                <section id="adaptar" className="analysis__anchor">
                 <div className="analysis__card">
                     <div className="analysis__card-header">
                         <Lightbulb size={20} />
@@ -222,9 +150,11 @@ export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
                         ))}
                     </ol>
                 </div>
+                </section>
             )}
 
             {/* Interview Questions */}
+            <section id="entrevista" className="analysis__anchor">
             <div className="analysis__card">
                 <div className="analysis__card-header">
                     <MessageSquare size={20} />
@@ -236,6 +166,7 @@ export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
                     ))}
                 </ol>
             </div>
+            </section>
         </>
     )
 }

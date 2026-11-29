@@ -1,44 +1,15 @@
 .analysis {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.analysis__content {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-}
-
-/* Tabs */
-.analysis__tabs {
-  display: flex;
-  gap: 0.25rem;
-  background: var(--color-gray-100);
-  border-radius: var(--radius-xl);
-  padding: 0.25rem;
-}
-
-.analysis__tab {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
-  border: none;
-  background: transparent;
-  border-radius: var(--radius-lg);
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--color-gray-500);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-}
-
-.analysis__tab:hover {
-  color: var(--color-gray-700);
-}
-
-.analysis__tab--active {
-  background: white;
-  color: var(--color-primary);
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
+  min-width: 0;
 }
 
 /* No-offer note */
@@ -100,6 +71,10 @@
 
 .analysis__card-header--danger {
   color: var(--color-danger);
+}
+
+.analysis__card-header--warning {
+  color: var(--color-warning-dark);
 }
 
 /* Score card */
@@ -338,8 +313,9 @@
 /* Summary */
 .analysis__summary {
   font-size: 0.95rem;
+  max-width: 68ch;
   color: var(--color-gray-700);
-  line-height: 1.7;
+  line-height: 1.65;
   padding: 1rem;
   background: var(--color-gray-50);
   border-radius: var(--radius-lg);
@@ -375,9 +351,14 @@
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  font-size: 0.9rem;
+  font-size: 0.93rem;
+  max-width: 68ch;
   color: var(--color-gray-700);
-  line-height: 1.5;
+  line-height: 1.6;
+}
+
+.analysis__list li strong {
+  color: var(--color-gray-900);
 }
 
 .analysis__list li svg {
@@ -391,6 +372,10 @@
 
 .analysis__icon--danger {
   color: var(--color-danger);
+}
+
+.analysis__icon--warning {
+  color: var(--color-warning);
 }
 
 /* Keywords */

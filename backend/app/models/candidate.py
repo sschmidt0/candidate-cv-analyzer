@@ -80,7 +80,7 @@ class AnalysisResult(BaseModel):
 
     summary: str = Field(description="Executive summary of the candidate's professional profile")
     strengths: list[str] = Field(description="4-6 concrete strengths of the CV. Each must cite evidence from the CV (section, sentence or data point) and the best-practice criterion it meets.")
-    weaknesses: list[str] = Field(description="4-6 areas for improvement in the CV. Each must state what is missing or could be improved, citing the affected section and the best-practice criterion it fails to meet.")
+    weaknesses: list[str] = Field(description="Exactly 5 areas for improvement, one per CV section in this order: Experiencia, Formación, Habilidades técnicas, Idiomas, Diseño y formato. Each starts with the section name and a colon, and states what is missing or could be improved, citing the best-practice criterion it fails to meet.")
     matchScore: int = Field(ge=0, le=100, description="Compatibility score with the job offer (0-100). If there is no offer, assess the overall strength of the CV. Must be the weighted average of matchScoreBreakdown.")
     matchScoreBreakdown: list[MatchScoreBreakdown] = Field(description="Breakdown of matchScore into exactly 4 categories: 'Experiencia relevante' (weight 30%), 'Habilidades y tecnologías' (weight 30%), 'Formación y certificaciones' (weight 20%), 'Presentación y formato' (weight 20%). Each category has a score from 0-100 and a justifying comment. The total matchScore must be the weighted average of these 4 categories.")
     keywords: list[Keyword] = Field(description="5-7 relevant keywords from the job offer (or from the CV if there is no offer) indicating whether they appear in the CV")

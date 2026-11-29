@@ -1,4 +1,4 @@
-import { BookOpen, Target } from "lucide-react";
+import { Target } from "lucide-react";
 
 export interface SummaryProps {
   summary: string;
@@ -12,10 +12,6 @@ export const Summary: React.FC<SummaryProps> = ({ summary }) => {
         <h3>Resumen profesional</h3>
       </div>
       <p className="analysis__summary">{summary}</p>
-      <div className="analysis__sources">
-        <BookOpen size={12} />
-        <span>Fuentes: Barcelona Activa · Gencat · Educaweb · Euncet · Jovecat</span>
-      </div>
     </div>
   )
 }

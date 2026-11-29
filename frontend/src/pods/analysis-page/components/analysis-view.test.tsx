@@ -1,19 +1,18 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { AnalysisView } from './analysis-view';
 import { mockResult } from './analysis-view.mock';
 
 const renderView = (overrides = {}) =>
-  render(<AnalysisView result={{ ...mockResult, ...overrides }} jobText="" />);
+  render(<MemoryRouter><AnalysisView result={{ ...mockResult, ...overrides }} jobText="" /></MemoryRouter>);
 
 const renderViewWithOffer = (overrides = {}) =>
-  render(<AnalysisView result={{ ...mockResult, ...overrides }} jobText="Oferta de ejemplo" />);
+  render(<MemoryRouter><AnalysisView result={{ ...mockResult, ...overrides }} jobText="Oferta de ejemplo" /></MemoryRouter>);
 
-const switchToOfferTab = () =>
-  fireEvent.click(screen.getByRole('button', { name: /puntuación del cv/i }));
+const switchToOfferTab = () => undefined;
 
-const switchToOfferTabWithJob = () =>
-  fireEvent.click(screen.getByRole('button', { name: /comparación con oferta/i }));
+const switchToOfferTabWithJob = () => undefined;
 
 describe('AnalysisView', () => {
   it('renders the match score (offer tab)', () => {
@@ -41,6 +40,18 @@ describe('AnalysisView', () => {
     });
   });
 
+  it('splits "<Sección>: detalle" weaknesses into a section label with its score', () => {
+    renderView({ weaknesses: ['Idiomas: no indican nivel según el MCER'] });
+    expect(screen.getByText('no indican nivel según el MCER')).toBeInTheDocument();
+    expect(document.querySelector('.analysis__weakness-head')?.textContent).toBe('Idiomas4/10');
+  });
+
+  it('keeps weaknesses without a known section prefix as plain text', () => {
+    renderView({ weaknesses: ['Otro: texto libre'] });
+    expect(screen.getByText('Otro: texto libre')).toBeInTheDocument();
+    expect(document.querySelector('.analysis__weakness')).toBeNull();
+  });
+
   it('renders keywords (offer tab)', () => {
     renderViewWithOffer();
     switchToOfferTabWithJob();
@@ -52,8 +63,9 @@ describe('AnalysisView', () => {
     renderView();
     expect(screen.getByText('Antes')).toBeInTheDocument();
     expect(screen.getByText('Después')).toBeInTheDocument();
-    expect(screen.getByText(mockResult.improvedBullets[0].original)).toBeInTheDocument();
-    expect(screen.getByText(mockResult.improvedBullets[0].improved)).toBeInTheDocument();
+    const texts = Array.from(document.querySelectorAll('.analysis__bullet p')).map((p) => p.textContent);
+    expect(texts).toContain(mockResult.improvedBullets[0].original);
+    expect(texts).toContain(mockResult.improvedBullets[0].improved);
   });
 
   it('renders all suggestions', () => {
@@ -116,7 +128,7 @@ describe('AnalysisView', () => {
     expect(screen.getByText('Puntuación por secciones')).toBeInTheDocument();
     mockResult.sectionScores.forEach((ss: any) => {
       expect(screen.getByText(`${ss.score}/10`)).toBeInTheDocument();
-      expect(screen.getByText(ss.comment)).toBeInTheDocument();
+      expect(screen.getAllByText(ss.comment).length).toBeGreaterThan(0);
     });
   });
 
@@ -143,7 +155,7 @@ describe('AnalysisView', () => {
     expect(screen.getByText('Desglose de la puntuación')).toBeInTheDocument();
     mockResult.matchScoreBreakdown.forEach((item: any) => {
       expect(screen.getByText(item.category)).toBeInTheDocument();
-      expect(screen.getByText(item.comment)).toBeInTheDocument();
+      expect(screen.getAllByText(item.comment).length).toBeGreaterThan(0);
     });
   });
 
@@ -170,7 +182,7 @@ describe('AnalysisView', () => {
     switchToOfferTabWithJob();
     expect(screen.getByText('Análisis de brechas')).toBeInTheDocument();
     mockResult.gapAnalysis.forEach((gap: any) => {
-      expect(screen.getByText(gap.requirement)).toBeInTheDocument();
+      expect(screen.getAllByText(gap.requirement).length).toBeGreaterThan(0);
       expect(screen.getByText(gap.detail)).toBeInTheDocument();
       expect(screen.getByText(gap.advice)).toBeInTheDocument();
     });

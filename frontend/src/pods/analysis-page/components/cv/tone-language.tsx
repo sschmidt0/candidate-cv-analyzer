@@ -1,5 +1,6 @@
-import { ArrowRight, BookOpen, PenLine } from "lucide-react";
+import { ArrowRight, PenLine } from "lucide-react";
 import type { AnalysisResult } from "../../../../types";
+import { SourcesChip } from "../shared/sources-chip";
 
 export interface ToneLanguageProps {
   result: AnalysisResult;
@@ -28,10 +29,7 @@ export const ToneLanguage: React.FC<ToneLanguageProps> = ({ result }) => {
           </div>
         ))}
       </div>
-      <div className="analysis__sources">
-        <BookOpen size={12} />
-        <span>Fuentes: Barcelona Activa · Gencat · Educaweb</span>
-      </div>
+      <SourcesChip sources={['Barcelona Activa', 'Gencat', 'Educaweb']} />
     </div>
   )
 }
