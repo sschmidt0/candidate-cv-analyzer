@@ -1,11 +1,10 @@
 .navbar {
-  background: white;
   border-bottom: 1px solid var(--color-gray-200);
   position: sticky;
   top: 0;
   z-index: 50;
   backdrop-filter: blur(12px);
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--color-surface-translucent);
 }
 
 .navbar__inner {
@@ -76,7 +75,7 @@
 }
 
 .navbar__link--active {
-  color: var(--color-primary);
+  color: var(--color-primary-dark);
   background: var(--color-primary-50);
 }
 
