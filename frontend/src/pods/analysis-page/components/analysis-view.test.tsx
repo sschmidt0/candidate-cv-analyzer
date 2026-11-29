@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { AnalysisView } from './analysis-view';
@@ -10,6 +10,11 @@ const renderView = (overrides: Partial<AnalysisResult> = {}) =>
 
 const renderViewWithOffer = (overrides: Partial<AnalysisResult> = {}) =>
   render(<MemoryRouter><AnalysisView result={{ ...mockResult, ...overrides }} jobText="Oferta de ejemplo" /></MemoryRouter>);
+
+const section = (id: string) => within(document.getElementById(id)!);
+
+const anchorIds = () =>
+  Array.from(document.querySelectorAll('section.analysis__anchor')).map((el) => el.id);
 
 describe('AnalysisView', () => {
   it('renders the match score (offer tab)', () => {
@@ -56,18 +61,29 @@ describe('AnalysisView', () => {
 
   it('renders improved bullets with before/after labels', () => {
     renderView();
-    expect(screen.getByText('Antes')).toBeInTheDocument();
-    expect(screen.getByText('Después')).toBeInTheDocument();
+    expect(screen.getAllByText('Antes')).toHaveLength(mockResult.improvedBullets.length + mockResult.toneIssues.length);
+    expect(screen.getAllByText('Después')).toHaveLength(mockResult.improvedBullets.length + mockResult.toneIssues.length);
     const texts = Array.from(document.querySelectorAll('.analysis__bullet p')).map((p) => p.textContent);
     expect(texts).toContain(mockResult.improvedBullets[0].original);
     expect(texts).toContain(mockResult.improvedBullets[0].improved);
   });
 
-  it('renders all suggestions', () => {
+  it('renders general suggestions inside the weaknesses card, after the weaknesses', () => {
     renderView();
+    const card = section('fortalezas').getByText('Áreas de mejora').closest('.analysis__card') as HTMLElement;
+    const lastWeakness = within(card).getByText(mockResult.weaknesses[mockResult.weaknesses.length - 1]);
+    expect(within(card).getByText('Sugerencias generales')).toBeInTheDocument();
     mockResult.suggestions.forEach((s) => {
       expect(screen.getByText(s)).toBeInTheDocument();
+      const item = within(card).getByText(s);
+      expect(lastWeakness.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
+    expect(screen.queryByText('Sugerencias de mejora del CV')).not.toBeInTheDocument();
+  });
+
+  it('omits the general suggestions heading when there are no suggestions', () => {
+    renderView({ suggestions: [] });
+    expect(screen.queryByText('Sugerencias generales')).not.toBeInTheDocument();
   });
 
   it('renders all interview questions (offer tab)', () => {
@@ -77,18 +93,67 @@ describe('AnalysisView', () => {
     });
   });
 
-  it('renders offerSuggestions when offer is provided', () => {
+  it('renders offerSuggestions inside #brechas after the gaps when offer is provided', () => {
     renderViewWithOffer();
+    const gaps = document.querySelectorAll('#brechas .analysis__gap-item');
+    const lastGap = gaps[gaps.length - 1];
+    expect(section('brechas').getByText('Ajustes recomendados para esta oferta')).toBeInTheDocument();
     mockResult.offerSuggestions.forEach((s) => {
       expect(screen.getByText(s)).toBeInTheDocument();
+      const item = section('brechas').getByText(s);
+      expect(lastGap.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+    expect(screen.queryByText('Cómo adaptar tu CV a esta oferta')).not.toBeInTheDocument();
+  });
+
+  it('keeps #brechas and its nav link for offer suggestions when there are no gaps', () => {
+    renderViewWithOffer({ gapAnalysis: [] });
+    expect(document.getElementById('brechas')).not.toBeNull();
+    expect(document.querySelector('a.section-nav__link[href="#brechas"]')).not.toBeNull();
+    expect(document.querySelector('#brechas .analysis__gap-legend')).toBeNull();
+    mockResult.offerSuggestions.forEach((s) => {
+      expect(section('brechas').getByText(s)).toBeVisible();
     });
   });
 
-  it('does not render offerSuggestions when no offer', () => {
+  it('does not render offerSuggestions or #brechas when no offer', () => {
     renderView();
     mockResult.offerSuggestions.forEach((s) => {
       expect(screen.queryByText(s)).not.toBeInTheDocument();
     });
+    expect(document.getElementById('brechas')).toBeNull();
+    expect(document.querySelector('a.section-nav__link[href="#brechas"]')).toBeNull();
+  });
+
+  it('renders 10 sections with an offer and 8 without', () => {
+    const { unmount } = renderViewWithOffer();
+    expect(anchorIds()).toEqual([
+      'resumen', 'fortalezas', 'reescrito', 'secciones', 'ats',
+      'desglose', 'palabras-clave', 'competitividad', 'brechas', 'entrevista',
+    ]);
+    unmount();
+    renderView();
+    expect(anchorIds()).toEqual(['resumen', 'fortalezas', 'reescrito', 'secciones', 'ats', 'desglose', 'palabras-clave', 'entrevista']);
+  });
+
+  it.each([
+    ['with an offer', renderViewWithOffer],
+    ['without an offer', renderView],
+  ])('links every nav item to an element on the page %s', (_, renderFn) => {
+    renderFn();
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('a.section-nav__link'));
+    expect(links.length).toBeGreaterThan(0);
+    links.forEach((a) => {
+      const href = a.getAttribute('href')!;
+      expect(href.startsWith('#')).toBe(true);
+      expect(document.getElementById(href.slice(1))).not.toBeNull();
+    });
+    ['tono', 'sugerencias', 'adaptar'].forEach((id) => {
+      expect(document.getElementById(id)).toBeNull();
+      expect(document.querySelector(`a[href="#${id}"]`)).toBeNull();
+    });
+    const fortalezas = links.find((a) => a.getAttribute('href') === '#fortalezas')!;
+    expect(fortalezas).toHaveTextContent(/^Fortalezas y mejoras$/);
   });
 
   it('applies success score color when matchScore >= 80', () => {
@@ -120,13 +185,38 @@ describe('AnalysisView', () => {
     });
   });
 
-  it('renders tone issues with original and suggestion', () => {
+  it('renders tone issues as a "Tono y lenguaje" group in the rewrite card', () => {
     renderView();
+    const rewrite = section('reescrito');
+    const bulletHeading = rewrite.getByRole('heading', { level: 4, name: mockResult.improvedBullets[0].section });
+    const bulletGroup = bulletHeading.closest('.analysis__bullets-section') as HTMLElement;
+    const bulletTexts = Array.from(bulletGroup.querySelectorAll('.analysis__bullet p')).map((p) => p.textContent);
+    expect(bulletTexts).toContain(mockResult.improvedBullets[0].improved);
+    const toneGroup = rewrite.getByRole('heading', { level: 4, name: 'Tono y lenguaje' })
+      .closest('.analysis__bullets-section') as HTMLElement;
     mockResult.toneIssues.forEach((t) => {
-      expect(screen.getByText(`"${t.original}"`)).toBeInTheDocument();
-      expect(screen.getByText(t.issue)).toBeInTheDocument();
+      expect(screen.getByText(t.issue)).toHaveClass('analysis__tone-issue-badge');
+      expect(within(toneGroup).getByText(t.issue).closest('.analysis__bullet-original')).not.toBeNull();
+      expect(screen.getByText(t.original)).toBeInTheDocument();
+      expect(within(toneGroup).getByText(t.original).closest('.analysis__bullet-original')).not.toBeNull();
       expect(screen.getByText(t.suggestion)).toBeInTheDocument();
+      expect(within(toneGroup).getByText(t.suggestion).closest('.analysis__bullet-improved')).not.toBeNull();
     });
+    expect(screen.queryByText('Análisis de tono y lenguaje')).not.toBeInTheDocument();
+  });
+
+  it('renders tone issues in #reescrito even without improved bullets', () => {
+    renderView({ improvedBullets: [] });
+    mockResult.toneIssues.forEach((t) => {
+      expect(section('reescrito').getByText(t.issue)).toBeInTheDocument();
+      expect(section('reescrito').getByText(t.original)).toBeInTheDocument();
+      expect(section('reescrito').getByText(t.suggestion)).toBeInTheDocument();
+    });
+  });
+
+  it('omits the tone group when there are no tone issues', () => {
+    renderView({ toneIssues: [] });
+    expect(screen.queryByText('Tono y lenguaje')).not.toBeInTheDocument();
   });
 
   it('renders ATS checklist items', () => {

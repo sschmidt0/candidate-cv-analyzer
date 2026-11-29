@@ -105,50 +105,47 @@ export const OfferTab: React.FC<OfferTabProps> = ({ result, jobText }) => {
             )}
 
             {/* Gap Analysis */}
-            {hasOffer && result.gapAnalysis.length > 0 && (
+            {hasOffer && (result.gapAnalysis.length > 0 || result.offerSuggestions.length > 0) && (
                 <section id="brechas" className="analysis__anchor">
                 <div className="analysis__card">
                     <div className="analysis__card-header">
                         <Search size={20} />
                         <h3>Análisis de brechas</h3>
                     </div>
-                    <p className="analysis__gap-legend">
-                        <CheckCircle2 size={13} className="analysis__icon--success" /> Cumple &nbsp;·&nbsp;
-                        <AlertTriangle size={13} className="analysis__icon--warning" /> Parcial &nbsp;·&nbsp;
-                        <XCircle size={13} className="analysis__icon--danger" /> No cumple
-                    </p>
-                    <div className="analysis__gap-list">
-                        {result.gapAnalysis.map((gap, i) => (
-                            <div key={i} className={`analysis__gap-item analysis__gap-item--${gap.status === 'cumple' ? 'met' : gap.status === 'parcial' ? 'partial' : 'unmet'}`}>
-                                <div className="analysis__gap-header">
-                                    {gap.status === 'cumple' ? <CheckCircle2 size={16} className="analysis__icon--success" /> : gap.status === 'parcial' ? <AlertTriangle size={16} className="analysis__icon--warning" /> : <XCircle size={16} className="analysis__icon--danger" />}
-                                    <strong>{gap.requirement}</strong>
-                                </div>
-                                <p className="analysis__gap-detail">{gap.detail}</p>
-                                <p className="analysis__gap-advice">
-                                    <Lightbulb size={13} />
-                                    {gap.advice}
-                                </p>
+                    {result.gapAnalysis.length > 0 && (
+                        <>
+                            <p className="analysis__gap-legend">
+                                <CheckCircle2 size={13} className="analysis__icon--success" /> Cumple &nbsp;·&nbsp;
+                                <AlertTriangle size={13} className="analysis__icon--warning" /> Parcial &nbsp;·&nbsp;
+                                <XCircle size={13} className="analysis__icon--danger" /> No cumple
+                            </p>
+                            <div className="analysis__gap-list">
+                                {result.gapAnalysis.map((gap, i) => (
+                                    <div key={i} className={`analysis__gap-item analysis__gap-item--${gap.status === 'cumple' ? 'met' : gap.status === 'parcial' ? 'partial' : 'unmet'}`}>
+                                        <div className="analysis__gap-header">
+                                            {gap.status === 'cumple' ? <CheckCircle2 size={16} className="analysis__icon--success" /> : gap.status === 'parcial' ? <AlertTriangle size={16} className="analysis__icon--warning" /> : <XCircle size={16} className="analysis__icon--danger" />}
+                                            <strong>{gap.requirement}</strong>
+                                        </div>
+                                        <p className="analysis__gap-detail">{gap.detail}</p>
+                                        <p className="analysis__gap-advice">
+                                            <Lightbulb size={13} />
+                                            {gap.advice}
+                                        </p>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </div>
-                </div>
-                </section>
-            )}
-
-            {/* Offer Suggestions */}
-            {hasOffer && result.offerSuggestions.length > 0 && (
-                <section id="adaptar" className="analysis__anchor">
-                <div className="analysis__card">
-                    <div className="analysis__card-header">
-                        <Lightbulb size={20} />
-                        <h3>Cómo adaptar tu CV a esta oferta</h3>
-                    </div>
-                    <ol className="analysis__suggestions">
-                        {result.offerSuggestions.map((s, i) => (
-                            <li key={i}>{s}</li>
-                        ))}
-                    </ol>
+                        </>
+                    )}
+                    {result.offerSuggestions.length > 0 && (
+                        <>
+                            <h4 className="analysis__card-subheading">Ajustes recomendados para esta oferta</h4>
+                            <ol className="analysis__suggestions">
+                                {result.offerSuggestions.map((s, i) => (
+                                    <li key={i}>{s}</li>
+                                ))}
+                            </ol>
+                        </>
+                    )}
                 </div>
                 </section>
             )}

@@ -64,6 +64,16 @@ export const StrenghtWeakness: React.FC<StrenghtWeaknessProps> = ({ result }) =>
               );
             })}
           </ul>
+          {result.suggestions.length > 0 && (
+            <>
+              <h4 className="analysis__card-subheading">Sugerencias generales</h4>
+              <ol className="analysis__suggestions">
+                {result.suggestions.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ol>
+            </>
+          )}
         </div>
       </div>
       <SourcesChip sources={['Barcelona Activa', 'Gencat', 'Educaweb', 'Euncet']} />
