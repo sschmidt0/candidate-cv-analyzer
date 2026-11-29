@@ -23,10 +23,8 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({ result, jobText }) =
       items: [
         { id: 'resumen', label: 'Resumen' },
         { id: 'fortalezas', label: 'Fortalezas y mejoras' },
-        { id: 'sugerencias', label: 'Sugerencias', badge: String(result.suggestions.length) },
         { id: 'reescrito', label: 'CV reescrito' },
         { id: 'secciones', label: 'Por secciones' },
-        { id: 'tono', label: 'Tono y lenguaje' },
         { id: 'ats', label: 'Compatibilidad ATS', badge: `${atsOk}/${result.atsChecklist.length}` },
       ],
     },
@@ -36,8 +34,9 @@ export const AnalysisView: React.FC<AnalysisViewProps> = ({ result, jobText }) =
         ...(result.matchScoreBreakdown.length > 0 ? [{ id: 'desglose', label: 'Desglose' }] : []),
         { id: 'palabras-clave', label: 'Palabras clave' },
         ...(hasOffer && result.competitiveness ? [{ id: 'competitividad', label: 'Competitividad' }] : []),
-        ...(hasOffer && result.gapAnalysis.length > 0 ? [{ id: 'brechas', label: 'Brechas' }] : []),
-        ...(hasOffer && result.offerSuggestions.length > 0 ? [{ id: 'adaptar', label: 'Adaptar el CV' }] : []),
+        ...(hasOffer && (result.gapAnalysis.length > 0 || result.offerSuggestions.length > 0)
+          ? [{ id: 'brechas', label: 'Brechas' }]
+          : []),
         { id: 'entrevista', label: 'Entrevista' },
       ],
     },
