@@ -4,7 +4,7 @@ from typing import AsyncIterator
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage
 
-from app.core.llm import get_chat_model
+from app.core.llm import MAX_CHAT_OUTPUT_TOKENS, get_chat_model
 from app.models.candidate import ChatRequest
 from app.services.rag_service import get_relevant_context_with_sources
 
@@ -40,7 +40,7 @@ _PROMPT = ChatPromptTemplate.from_messages([
 
 
 def _build_chain():
-    return _PROMPT | get_chat_model()
+    return _PROMPT | get_chat_model(max_tokens=MAX_CHAT_OUTPUT_TOKENS)
 
 
 def _to_langchain_messages(history: list) -> list[BaseMessage]:

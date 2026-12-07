@@ -12,6 +12,7 @@ import {
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
+import { getAccessCode, setAccessCode } from '../../api';
 import { ErrorBanner, FileUpload } from '../../components';
 import type { UploadedFile } from '../../types';
 import './upload-page.css';
@@ -28,6 +29,7 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [accessCode, setAccessCodeValue] = useState(getAccessCode);
 
   const canSubmit = cvFiles.length > 0;
 
@@ -118,6 +120,22 @@ export const UploadPageComponent: React.FC<UploadPageComponentProps> = ({ cvFile
               className="upload-page__textarea"
             />
           </div>
+        </div>
+
+        <div className="upload-page__access">
+          <label htmlFor="access-code">Código de acceso</label>
+          <input
+            id="access-code"
+            type="password"
+            autoComplete="off"
+            value={accessCode}
+            onChange={(e) => {
+              setAccessCodeValue(e.target.value);
+              setAccessCode(e.target.value);
+            }}
+            className="upload-page__access-input"
+          />
+          <p>Si quien te ha enviado el enlace te ha dado un código, escríbelo aquí.</p>
         </div>
 
         <button

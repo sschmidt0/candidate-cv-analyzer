@@ -14,6 +14,11 @@ class Settings(BaseSettings):
     # Without it, the candidate analysis still works, just without knowledge-base context.
     openai_api_key: str = ""
     allowed_origins: list[str] = ["http://localhost:5173"]
+    # Shared password for /api/candidate/*. Empty disables the check (local dev only).
+    access_code: str = ""
+    # Rolling one-hour token budgets. Each request reserves its worst case up front.
+    hourly_token_budget_per_client: int = 300_000
+    hourly_token_budget_global: int = 1_500_000
 
 
 settings = Settings()

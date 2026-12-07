@@ -2,6 +2,11 @@ from typing import Optional, Literal
 
 from pydantic import BaseModel, Field
 
+from app.services.cv_parser import MAX_TEXT_CHARS
+
+MAX_MESSAGE_CHARS = 4_000
+MAX_HISTORY_MESSAGES = 40
+
 
 class Keyword(BaseModel):
     """A relevant keyword and whether it appears in the CV."""
@@ -107,17 +112,17 @@ class ChatMessage(BaseModel):
     """A single turn in the candidate chat history."""
 
     role: Literal["user", "assistant"]
-    content: str
+    content: str = Field(max_length=MAX_MESSAGE_CHARS)
 
 
 class ChatRequest(BaseModel):
     """Chat request about a CV, with optional job offer, prior analysis and history."""
 
-    message: str
-    cv_text: str
-    job_text: str = ""
+    message: str = Field(max_length=MAX_MESSAGE_CHARS)
+    cv_text: str = Field(max_length=MAX_TEXT_CHARS)
+    job_text: str = Field(default="", max_length=MAX_TEXT_CHARS)
     analysis: Optional[AnalysisResult] = None
-    history: list[ChatMessage] = []
+    history: list[ChatMessage] = Field(default=[], max_length=MAX_HISTORY_MESSAGES)
 
 
 class ChatResponse(BaseModel):

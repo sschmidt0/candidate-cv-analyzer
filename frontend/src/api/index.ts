@@ -1,4 +1,7 @@
 import type { AnalysisResult, ChatMessage } from '../types';
+import { accessHeaders } from './access-code';
+
+export { getAccessCode, setAccessCode } from './access-code';
 
 const API_BASE = '/api';
 
@@ -13,7 +16,7 @@ export async function analyzeCV(cvFile: File, jobText: string): Promise<AnalyzeR
   form.append('cv_file', cvFile);
   form.append('job_text', jobText);
 
-  const res = await fetch(`${API_BASE}/candidate/analyze`, { method: 'POST', body: form });
+  const res = await fetch(`${API_BASE}/candidate/analyze`, { method: 'POST', headers: accessHeaders(), body: form });
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
@@ -32,7 +35,7 @@ export async function sendChatMessage(params: {
 }): Promise<string> {
   const res = await fetch(`${API_BASE}/candidate/chat`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...accessHeaders() },
     body: JSON.stringify({
       message: params.message,
       cv_text: params.cvText,
@@ -63,7 +66,7 @@ export async function streamChatMessage(
 ): Promise<void> {
   const res = await fetch(`${API_BASE}/candidate/chat/stream`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...accessHeaders() },
     body: JSON.stringify({
       message: params.message,
       cv_text: params.cvText,
