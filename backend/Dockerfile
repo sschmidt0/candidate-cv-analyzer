@@ -19,6 +19,7 @@ COPY knowledge-base ./knowledge-base
 COPY docker/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
+# HOST=:: makes uvicorn listen on IPv6 only, for Railway environments whose private network is IPv6-only.
 EXPOSE 8000
 ENTRYPOINT ["/entrypoint.sh"]
-CMD ["fastapi", "run", "app/main.py", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "exec fastapi run app/main.py --host ${HOST:-0.0.0.0} --port 8000"]
