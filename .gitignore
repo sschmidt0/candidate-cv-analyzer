@@ -60,3 +60,7 @@ eval-results/
 # ── Software factory ──────────────────────────────────
 /factory/jobs/
 /.worktrees/
+
+# llm-secure-patterns reports (local reference only)
+SECURITY_POSTURE.md
+DEVELOPER_RECOMMENDATIONS.md

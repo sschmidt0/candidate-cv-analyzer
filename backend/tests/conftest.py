@@ -2,6 +2,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api import deps
+from app.core.config import settings
+from app.core.limits import limiter
 from app.main import app
 from app.models.candidate import AnalysisResult, MatchScoreBreakdown
 
@@ -49,6 +51,13 @@ def fake_analysis(score: int) -> AnalysisResult:
         atsChecklist=[],
         gapAnalysis=[],
     )
+
+
+@pytest.fixture(autouse=True)
+def reset_limiter():
+    limiter.reset()
+    yield
+    limiter.reset()
 
 
 @pytest.fixture

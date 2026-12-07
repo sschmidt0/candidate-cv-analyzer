@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AnalysisResult } from '../types';
-import { analyzeCV, sendChatMessage } from './index';
+import { analyzeCV, sendChatMessage, setAccessCode } from './index';
 
 const mockAnalysis: AnalysisResult = {
   summary: 'Perfil sólido.',
@@ -115,5 +115,23 @@ describe('sendChatMessage', () => {
     await expect(
       sendChatMessage({ message: 'X', cvText: 'CV', jobText: '', analysis: null, history: [] }),
     ).rejects.toThrow('Error en el chat');
+  });
+});
+
+describe('access code', () => {
+  it('sends the stored code as X-Access-Code and omits the header without one', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () => new Response(JSON.stringify(mockAnalyzeResponse), { status: 200 }),
+    );
+    const file = new File(['contenido'], 'cv.pdf', { type: 'application/pdf' });
+
+    setAccessCode('');
+    await analyzeCV(file, '');
+    expect(fetchSpy.mock.calls[0][1]?.headers).toEqual({});
+
+    setAccessCode('secreto');
+    await analyzeCV(file, '');
+    expect(fetchSpy.mock.calls[1][1]?.headers).toEqual({ 'X-Access-Code': 'secreto' });
+    setAccessCode('');
   });
 });

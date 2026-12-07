@@ -19,7 +19,9 @@ Anthropic has no embeddings API, so the knowledge base is embedded with OpenAI `
 | POST | `/api/candidate/chat` | JSON `ChatRequest` | `{content}` |
 | POST | `/api/candidate/chat/stream` | JSON `ChatRequest` | Server-sent events: `{token}` … `[DONE]` |
 
-CVs can be PDF or DOCX, up to 10 MB. Interactive docs at http://localhost:8000/docs.
+CVs can be PDF or DOCX, up to 10 MB.
+
+Every route needs the `X-Access-Code` header to match `ACCESS_CODE` (empty disables the check, for local use only; the upload page has a field for it). Each request reserves its worst-case tokens against an hourly budget per client and for the whole service (`HOURLY_TOKEN_BUDGET_*`), and returns 429 once spent. Budgets live in memory, so they are per worker process. Interactive docs at http://localhost:8000/docs.
 
 ## Run with Docker
 
