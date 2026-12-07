@@ -1,12 +1,19 @@
+# nginx fills ${PORT}, ${BACKEND_URL} and ${NGINX_LOCAL_RESOLVERS} from the environment at start
+# (the official image runs envsubst on /etc/nginx/templates). Other $variables are left alone.
 server {
-    listen 80;
+    listen ${PORT};
     root /usr/share/nginx/html;
     index index.html;
 
     client_max_body_size 20m;
 
+    # The backend address is resolved per request, so nginx still starts when the backend is
+    # not up yet (Railway starts services in any order).
+    resolver ${NGINX_LOCAL_RESOLVERS} valid=10s;
+
     location /api/ {
-        proxy_pass http://backend:8000;
+        set $backend "${BACKEND_URL}";
+        proxy_pass $backend;
         proxy_set_header Host $host;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_http_version 1.1;

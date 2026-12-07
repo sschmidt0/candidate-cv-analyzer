@@ -35,6 +35,20 @@ docker compose up --build
 
 On first start the backend builds the knowledge base if `OPENAI_API_KEY` is set. It is stored in the `chroma_db` volume, so later starts reuse it. To rebuild it, run `docker compose down -v`.
 
+## Deploy on Railway
+
+Create two services in one project from this repo, one per folder (each has a `Dockerfile` and `railway.json`):
+
+| Service | Root directory | Public domain | Variables |
+|---|---|---|---|
+| `backend` | `backend` | no | `ANTHROPIC_API_KEY`, `ACCESS_CODE`, optional `OPENAI_API_KEY`, `HOURLY_TOKEN_BUDGET_*` |
+| `frontend` | `frontend` | yes | `BACKEND_URL=http://backend.railway.internal:8000` |
+
+- Name the backend service `backend`, or change `BACKEND_URL` to match its name. The backend listens on port 8000. Railway provides the frontend's `PORT`.
+- If the project's private network is IPv6-only (older Railway environments), add `HOST=::` to the backend.
+- Add a volume mounted at `/app/chroma_db` on the backend if you set `OPENAI_API_KEY`, so the knowledge base is built once and not on every deploy.
+- Set `ACCESS_CODE` before sharing the link: empty disables the check.
+
 ## Run locally
 
 Backend (uses [uv](https://docs.astral.sh/uv/)):
