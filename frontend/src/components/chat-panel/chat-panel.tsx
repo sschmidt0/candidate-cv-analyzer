@@ -1,6 +1,6 @@
 import { AlertTriangle, Bot, Send, Sparkles, User } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import Markdown from 'react-markdown';
+import { SafeMarkdown } from './safe-markdown';
 import { streamChatMessage } from '../../api';
 import type { AnalysisResult, ChatMessage } from '../../types';
 import './chat-panel.css';
@@ -142,7 +142,7 @@ export const ChatPanel: React.FC<ChatPanelProps> = ({ cvText, jobText = '', anal
             </div>
             <div className="chat-message__bubble">
               {msg.role === 'assistant' ? (
-                <Markdown>{msg.content}</Markdown>
+                <SafeMarkdown>{msg.content}</SafeMarkdown>
               ) : (
                 <p>{msg.content}</p>
               )}
